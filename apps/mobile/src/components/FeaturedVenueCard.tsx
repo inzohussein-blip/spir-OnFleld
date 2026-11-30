@@ -4,13 +4,14 @@ import { Image, Pressable, StyleSheet, View } from 'react-native';
 import stadium from '../../assets/stadium-card.jpg';
 import type { Venue } from '../lib/types';
 import { fonts, themed, useColors } from '../theme';
+import { AD_HEIGHT } from './AdBanner';
 import { Text } from './ui';
 
 /**
  * بطاقة «ملعب مميّز» بصورة ملعب وكرة: المنطقة بشارة صفرة، اسم الملعب، مميزاته،
  * وزر «احجز بـ…». الملعب = اللي بيه أكثر مباريات هالأسبوع.
  */
-export function FeaturedVenueCard({ venue, matches }: { venue: Venue; matches: number }) {
+export function FeaturedVenueCard({ venue, matches, onPressIn, onPress }: { venue: Venue; matches: number; onPressIn?: () => void; onPress?: () => void }) {
   const router = useRouter();
   const st = useStyles();
   const c = useColors();
@@ -18,7 +19,8 @@ export function FeaturedVenueCard({ venue, matches }: { venue: Venue; matches: n
   const area = (venue.address ?? venue.city).split('،')[0];
   return (
     <Pressable
-      onPress={() => router.push({ pathname: '/venue/[id]', params: { id: venue.id } })}
+      onPressIn={onPressIn}
+      onPress={onPress ?? (() => router.push({ pathname: '/venue/[id]', params: { id: venue.id } }))}
       style={({ pressed }) => [st.card, pressed && { opacity: 0.95 }]}
       accessibilityRole="button"
       accessibilityLabel={`${venue.name} — احجز`}
@@ -49,14 +51,15 @@ export function FeaturedVenueCard({ venue, matches }: { venue: Venue; matches: n
 }
 
 const useStyles = themed((c) => ({
-  card: { height: 190, borderRadius: 22, overflow: 'hidden', padding: 16, justifyContent: 'flex-end', alignItems: 'flex-start', gap: 4, backgroundColor: '#0B1A3D', boxShadow: '0 10px 24px rgba(11,16,51,0.28)' },
+  // direction: الشريط يرتّب من اليسار، والبطاقة نفسها عربية من اليمين
+  card: { direction: 'rtl', height: AD_HEIGHT, borderRadius: 16, overflow: 'hidden', padding: 14, paddingTop: 12, justifyContent: 'flex-end', alignItems: 'flex-start', gap: 2, backgroundColor: '#0B1A3D', boxShadow: '0 10px 24px rgba(11,16,51,0.28)' },
   shade: { backgroundImage: 'linear-gradient(270deg, rgba(6,12,34,0.88) 0%, rgba(6,12,34,0.55) 50%, rgba(6,12,34,0.05) 85%)' },
   chip: { position: 'absolute', top: 14, right: 14, flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: c.cta, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 2, maxWidth: '60%' },
   chipText: { color: c.onCta, fontFamily: fonts.bold, fontSize: 12, lineHeight: 20 },
-  name: { color: '#FFFFFF', fontFamily: fonts.bold, fontSize: 24, lineHeight: 34, textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 6 },
+  name: { color: '#FFFFFF', fontFamily: fonts.bold, fontSize: 21, lineHeight: 30, textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 6 },
   meta: { color: 'rgba(255,255,255,0.9)', fontSize: 13, lineHeight: 20 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 8 },
-  cta: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#FFFFFF', borderRadius: 999, paddingHorizontal: 18, height: 42, boxShadow: '0 4px 10px rgba(0,0,0,0.25)' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 6 },
+  cta: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#FFFFFF', borderRadius: 999, paddingHorizontal: 16, height: 38, boxShadow: '0 4px 10px rgba(0,0,0,0.25)' },
   ctaText: { fontFamily: fonts.bold, fontSize: 15, lineHeight: 22, color: '#0B1033' },
   stat: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   statText: { color: '#FFFFFF', fontFamily: fonts.bold, fontSize: 13 },

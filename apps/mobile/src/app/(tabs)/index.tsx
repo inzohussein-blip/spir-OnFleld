@@ -3,7 +3,6 @@ import { PullRefreshScroll } from '../../components/PullRefreshScroll';
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { AdCarousel } from '../../components/AdCarousel';
-import { FeaturedVenueCard } from '../../components/FeaturedVenueCard';
 import { MatchRow } from '../../components/MatchRow';
 import { OfflineBanner, SkeletonList } from '../../components/feedback';
 import { Button, Empty, ErrorText, IconButton, PageHeader, SectionTitle, Text } from '../../components/ui';
@@ -90,12 +89,16 @@ export default function Home() {
           />
         <View style={st.body}>
         {/* الملعب المميّز: اللي بيه أكثر مباريات هالأسبوع — يطلع فوك حافة الرأس */}
-        {featured ? (
-          <View style={{ marginTop: -36 }}>
-            <FeaturedVenueCard venue={featured.venue} matches={featured.count} />
+        {/* مركز بطاقات واحد: الملعب المميّز أولاً ثم الإعلانات، يطلع فوك حافة الرأس */}
+        {featured || ads?.length ? (
+          <View style={featured ? { marginTop: -36 } : undefined}>
+            <AdCarousel
+              ads={ads ?? []}
+              now={now}
+              lead={featured ? { venue: featured.venue, matches: featured.count } : null}
+            />
           </View>
         ) : null}
-        {ads?.length ? <AdCarousel ads={ads} now={now} /> : null}
 
         {/* أيام الأسبوع: سبعة مربعات متساوية — الرقم وتحته اليوم */}
         <View style={st.days}>
