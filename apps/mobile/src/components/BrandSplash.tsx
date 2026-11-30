@@ -72,7 +72,7 @@ export function BrandSplash({
       <Animated.Image
         source={stadiumTall}
         resizeMode="cover"
-        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: intro.interpolate({ inputRange: [0, 0.6], outputRange: [0, 1], extrapolate: 'clamp' }), transform: [{ scale: zoom.interpolate({ inputRange: [0, 1], outputRange: [1.12, 1] }) }] }}
+        style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, ...(Platform.OS === 'web' ? { width: '100%', height: '100%' } : null), opacity: intro.interpolate({ inputRange: [0, 0.6], outputRange: [0, 1], extrapolate: 'clamp' }), transform: [{ scale: zoom.interpolate({ inputRange: [0, 1], outputRange: [1.12, 1] }) }] }}
         accessibilityIgnoresInvertColors
       />
       {/* تعتيم أزرق من فوك وتحت حتى الشعار والكتابة يبينون */}

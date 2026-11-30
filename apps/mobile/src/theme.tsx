@@ -458,12 +458,12 @@ const KEY = 'balmalaab-theme';
 const THEME_KEY = 'balmalaab-theme-name';
 // الثيم الافتراضي: الأسود (كحلي وأصفر) — اللاعب يكدر يغيّره من حسابي
 const DEFAULT_THEME: ThemeName = 'black';
-const ThemeContext = createContext<ThemeState>({ mode: 'light', scheme: 'light', colors: blackLight, setMode: () => {}, theme: DEFAULT_THEME, setTheme: () => {} });
+const ThemeContext = createContext<ThemeState>({ mode: 'dark', scheme: 'dark', colors: blackDark, setMode: () => {}, theme: DEFAULT_THEME, setTheme: () => {} });
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const system = useColorScheme();
-  // الافتراضي فاتح؛ اللاعب يكدر يختار «حسب الجهاز» أو «داكن» من حسابي
-  const [mode, setMode] = useState<ThemeMode>('light');
+  // الافتراضي داكن (الوضع الأسود)؛ اللاعب يكدر يختار «فاتح» أو «حسب الجهاز» من حسابي
+  const [mode, setMode] = useState<ThemeMode>('dark');
   const [theme, setTheme] = useState<ThemeName>(DEFAULT_THEME);
 
   useEffect(() => {
