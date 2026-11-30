@@ -21,3 +21,21 @@ export function matchAction(m: Pick<Match, 'my_status' | 'registration_opens_at'
   }
   return m.joined_count < m.max_players ? { kind: 'join' } : { kind: 'waitlist' };
 }
+
+/** الانسحاب مسموح لحد 6 ساعات قبل المباراة (الشروط والأحكام، البند 4) */
+export const WITHDRAW_CUTOFF_MS = 6 * 3600_000;
+/** «تراجع» مباشرة بعد الانضمام يبقى مسموح هالمدة حتى لو المباراة قريبة */
+export const UNDO_GRACE_MS = 10 * 60_000;
+
+/**
+ * هل يكدر اللاعب ينسحب؟ قائمة الانتظار دائماً، والمنضم لحد 6 ساعات قبل البداية
+ * (أو خلال 10 دقايق من انضمامه، للتراجع عن ضغطة غلط).
+ */
+export function canWithdraw(startsAt: string, status: 'joined' | 'waitlist' | string, joinedAt: string | null | undefined, now: number): boolean {
+  if (status === 'waitlist') return true;
+  if (status !== 'joined') return false;
+  if (new Date(startsAt).getTime() - now >= WITHDRAW_CUTOFF_MS) return true;
+  return !!joinedAt && now - new Date(joinedAt).getTime() <= UNDO_GRACE_MS;
+}
+
+export const WITHDRAW_CLOSED_MSG = 'الانسحاب متاح لحد 6 ساعات قبل المباراة بس — تواصل ويّا الإدارة إذا عندك ظرف';

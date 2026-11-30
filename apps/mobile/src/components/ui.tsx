@@ -491,5 +491,8 @@ export const useStyles = themed((c) => ({
   progressFill: { height: 6, borderRadius: 3 },
 }));
 
-/** صورة تغطي العنصر كله (بالمتصفح absoluteFill وحده ما يكفي للصور) */
-const FILL = { position: 'absolute' as const, top: 0, left: 0, width: '100%' as const, height: '100%' as const };
+/**
+ * صورة تغطي العنصر كله: بالهاتف absoluteFill (حواف 0) — النسب المئوية تنحسب من داخل الـ padding فتطلع ناقصة؛
+ * وبالمتصفح نحتاج العرض والطول 100%.
+ */
+const FILL = Platform.OS === 'web' ? { position: 'absolute' as const, top: 0, left: 0, width: '100%' as const, height: '100%' as const } : { position: 'absolute' as const, top: 0, bottom: 0, left: 0, right: 0 };

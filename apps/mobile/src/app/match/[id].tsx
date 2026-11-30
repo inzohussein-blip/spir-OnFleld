@@ -15,7 +15,7 @@ import { api } from '../../lib/api';
 import { formatFormat, formatIQD, formatTimeRange, MONTHS, POSITION_LABEL, weekdayName } from '../../lib/format';
 import { finalPrice } from '../../lib/pricing';
 import { spotsInfo } from '../../lib/schedule';
-import { matchAction } from '../../lib/matchAction';
+import { canWithdraw, matchAction } from '../../lib/matchAction';
 import { errMsg, useAsync, useNow, useSession } from '../../lib/session';
 import type { MatchDetail, RosterEntry, Team } from '../../lib/types';
 import { ctaShadow, fonts, fromLeft, themed, useColors, wideSpaces } from '../../theme';
@@ -282,9 +282,16 @@ export default function MatchScreen() {
             </Row>
           ) : null}
 
+          {!finished && mine?.status === 'joined' && !canWithdraw(m.starts_at, mine.status, mine.joined_at, now) ? (
+            <Text variant="small" style={{ color: c.muted }}>
+              ⏱️ الانسحاب يسكّر قبل المباراة بـ 6 ساعات. إذا عندك ظرف تواصل ويّا الإدارة.
+            </Text>
+          ) : null}
           {/* روابط صغيرة فقط عند الحاجة */}
           <Row style={{ flexWrap: 'wrap' }}>
-            {!finished && mine ? <SmallAction icon="exit-outline" label="انسحاب" danger onPress={() => void actions.leave(m)} /> : null}
+            {!finished && mine && canWithdraw(m.starts_at, mine.status, mine.joined_at, now) ? (
+              <SmallAction icon="exit-outline" label="انسحاب" danger onPress={() => void actions.leave(m)} />
+            ) : null}
             {!finished && !mine && spots.left === 0 ? (
               <SmallAction
                 icon={watching.data ? 'notifications' : 'notifications-outline'}

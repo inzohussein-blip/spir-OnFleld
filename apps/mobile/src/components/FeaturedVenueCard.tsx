@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, View } from 'react-native';
 import stadium from '../../assets/stadium-card.jpg';
 import type { Venue } from '../lib/types';
 import { fonts, themed, useColors } from '../theme';
@@ -65,5 +65,8 @@ const useStyles = themed((c) => ({
   statText: { color: '#FFFFFF', fontFamily: fonts.bold, fontSize: 13 },
 }));
 
-/** صورة تغطي العنصر كله (بالمتصفح absoluteFill وحده ما يكفي للصور) */
-const FILL = { position: 'absolute' as const, top: 0, left: 0, width: '100%' as const, height: '100%' as const };
+/**
+ * صورة تغطي العنصر كله: بالهاتف absoluteFill (حواف 0) — النسب المئوية تنحسب من داخل الـ padding فتطلع ناقصة؛
+ * وبالمتصفح نحتاج العرض والطول 100%.
+ */
+const FILL = Platform.OS === 'web' ? { position: 'absolute' as const, top: 0, left: 0, width: '100%' as const, height: '100%' as const } : { position: 'absolute' as const, top: 0, bottom: 0, left: 0, right: 0 };
