@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Animated, Easing, Image, Platform, Text, View } from 'react-native';
 import mark from '../../assets/splash-icon.png';
+import stadiumTall from '../../assets/stadium-tall.jpg';
 import { fromLeft } from '../theme';
-import { Halftone } from './ui';
 
 const ROYAL = '#1A23C9';
 const YELLOW = '#FFD60A';
@@ -40,17 +40,19 @@ export function BrandSplash({
   const [intro] = useState(() => new Animated.Value(0));
   const [progress] = useState(() => new Animated.Value(0));
   const [fade] = useState(() => new Animated.Value(1));
+  const [zoom] = useState(() => new Animated.Value(0));
   // عبارة الترحيب: كل كلمة تطلع وراء الثانية بنطّة خفيفة
   const [words] = useState(() => SLOGAN.map(() => new Animated.Value(0)));
 
   useEffect(() => {
     Animated.timing(intro, { toValue: 1, duration: 650, delay: 120, easing: Easing.out(Easing.cubic), useNativeDriver: NATIVE }).start();
+    Animated.timing(zoom, { toValue: 1, duration: durationMs + 600, easing: Easing.out(Easing.quad), useNativeDriver: NATIVE }).start();
     Animated.timing(progress, { toValue: 1, duration: durationMs, easing: Easing.inOut(Easing.cubic), useNativeDriver: false }).start();
     Animated.stagger(
       170,
       words.map((w) => Animated.spring(w, { toValue: 1, delay: 620, friction: 5, tension: 90, useNativeDriver: NATIVE })),
     ).start();
-  }, [intro, progress, durationMs, words]);
+  }, [intro, progress, durationMs, words, zoom]);
 
   useEffect(() => {
     if (!done) return;
@@ -66,36 +68,43 @@ export function BrandSplash({
 
   return (
     <Animated.View style={{ flex: 1, backgroundColor: ROYAL, opacity: fade, overflow: 'hidden' }} accessibilityLabel="احجزلي بالملعب — جاري التحميل">
-      <Halftone rows={64} cols={30} style={{ top: 12, ...fromLeft(12) }} color="rgba(255,255,255,0.10)" />
-      {/* الشريطين الأصفر يدخلون من الطرف */}
-      <Animated.View pointerEvents="none" style={{ position: 'absolute', top: -60, bottom: -60, ...fromLeft(-40), width: 90, transform: [{ translateX: stripesX }, { skewX: '-14deg' }], backgroundColor: YELLOW }} />
-      <Animated.View pointerEvents="none" style={{ position: 'absolute', top: -60, bottom: -60, ...fromLeft(66), width: 16, transform: [{ translateX: stripesX }, { skewX: '-14deg' }], backgroundColor: YELLOW }} />
+      {/* صورة الملعب بالكشافات، تقترب ببطء */}
+      <Animated.Image
+        source={stadiumTall}
+        resizeMode="cover"
+        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: intro.interpolate({ inputRange: [0, 0.6], outputRange: [0, 1], extrapolate: 'clamp' }), transform: [{ scale: zoom.interpolate({ inputRange: [0, 1], outputRange: [1.12, 1] }) }] }}
+        accessibilityIgnoresInvertColors
+      />
+      {/* تعتيم أزرق من فوك وتحت حتى الشعار والكتابة يبينون */}
+      <View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, backgroundImage: 'linear-gradient(180deg, rgba(14,24,120,0.55) 0%, rgba(14,24,120,0.25) 35%, rgba(8,14,60,0.45) 70%, rgba(6,10,40,0.85) 100%)' }} />
+      <Animated.View pointerEvents="none" style={{ position: 'absolute', top: -60, ...fromLeft(-40), width: 70, height: 260, transform: [{ translateX: stripesX }, { skewX: '-14deg' }], backgroundColor: YELLOW }} />
+      <Animated.View pointerEvents="none" style={{ position: 'absolute', top: -60, ...fromLeft(46), width: 12, height: 220, transform: [{ translateX: stripesX }, { skewX: '-14deg' }], backgroundColor: YELLOW }} />
 
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
         <Animated.View style={{ transform: [{ translateY: markY }, { scale: markScale }] }}>
-          <Image source={mark} style={{ width: MARK, height: MARK }} accessibilityIgnoresInvertColors />
+          <Image source={mark} style={{ width: MARK * 1.35, height: MARK * 1.35 }} accessibilityIgnoresInvertColors />
         </Animated.View>
-        <Animated.View style={{ position: 'absolute', top: '50%', marginTop: MARK / 2 - 62, alignItems: 'center', gap: 4, opacity: textOpacity, transform: [{ translateY: textY }] }}>
+        <Animated.View style={{ position: 'absolute', top: '50%', marginTop: MARK / 2 - 30, alignItems: 'center', gap: 2, opacity: textOpacity, transform: [{ translateY: textY }] }}>
           {/* «احجزلي بالملعب» — بشاشة التحميل بس؛ «احجزلي» بالأصفر */}
-          <Text style={{ color: '#FFFFFF', fontSize: 34, lineHeight: 50, fontFamily: fontsReady ? 'ReemKufi_700Bold' : undefined, fontWeight: fontsReady ? undefined : '800' }}>
+          <Text style={{ color: '#FFFFFF', fontSize: 40, lineHeight: 58, fontFamily: fontsReady ? 'ReadexPro_700Bold' : undefined, fontWeight: fontsReady ? undefined : '800', textShadowColor: NAVY, textShadowOffset: { width: 0, height: 3 }, textShadowRadius: 0 }}>
             <Text style={{ color: YELLOW }}>احجزلي</Text>
             {'\u2002'}بالملعب
           </Text>
           {/* الاسم بالإنكليزي */}
-          <Text style={{ color: YELLOW, fontSize: 16, lineHeight: 22, letterSpacing: 3, fontFamily: fontsReady ? 'ReadexPro_700Bold' : undefined, fontWeight: fontsReady ? undefined : '800', writingDirection: 'ltr' }}>EHJEZLY</Text>
-          {/* «المَلعب عَلينا واللِعب عَليك» بالخط الكوفي: «عَلينا» و«عَليك» بالأصفر */}
+          <Text style={{ color: YELLOW, fontSize: 30, lineHeight: 40, letterSpacing: 2, textShadowColor: NAVY, textShadowOffset: { width: 0, height: 3 }, textShadowRadius: 0, fontFamily: fontsReady ? 'ReadexPro_700Bold' : undefined, fontWeight: fontsReady ? undefined : '800', writingDirection: 'ltr' }}>EHJEZLY</Text>
+          {/* «المَلعب عَلينا واللِعب عَليك» بخط واضح: «عَلينا» و«عَليك» بالأصفر */}
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 8, marginTop: 6 }} accessibilityLabel="المَلعب عَلينا واللِعب عَليك">
             {SLOGAN.map(([word, gold], i) => (
               <Animated.Text
                 key={word}
                 style={{
                   color: gold ? YELLOW : '#FFFFFF',
-                  fontSize: 24,
-                  lineHeight: 40,
-                  fontFamily: fontsReady ? 'ReemKufi_700Bold' : undefined,
-                  textShadowColor: 'rgba(11,16,51,0.55)',
+                  fontSize: 23,
+                  lineHeight: 38,
+                  fontFamily: fontsReady ? 'ReadexPro_700Bold' : undefined,
+                  textShadowColor: NAVY,
                   textShadowOffset: { width: 0, height: 2 },
-                  textShadowRadius: 4,
+                  textShadowRadius: 0,
                   opacity: words[i],
                   transform: [
                     { translateY: words[i].interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) },

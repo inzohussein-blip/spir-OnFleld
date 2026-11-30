@@ -13,6 +13,8 @@ import {
   type TextProps,
   type ViewStyle,
 } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
+import stadium from '../../assets/stadium.jpg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { toWesternDigits } from '../lib/format';
 import { cardRadius, ctaShadow, fonts, fromLeft, radius, space, themed, type, useColors, wideSpaces } from '../theme';
@@ -77,13 +79,21 @@ export function BandDecor({ dots = true }: { dots?: boolean }) {
  * رأس الأقسام الرئيسية «ملكي»: أزرق ملكي بنقاط القمصان وشريطين أصفر مايلين على الطرف،
  * عنوان أبيض كوفي كبير وسطر صغير تحته، وأزرار أيقونات. نفس الشكل بكل التبويبات.
  */
-export function PageHeader({ title, subtitle, actions, eyebrow, children, slogan }: { title: string; subtitle?: string; actions?: ReactNode; eyebrow?: string; children?: ReactNode; /** العنوان بخط الشعار (الرقعة) بدل الكوفي */ slogan?: boolean }) {
+export function PageHeader({ title, subtitle, actions, eyebrow, children, slogan, photo = true, overlap }: { title: string; subtitle?: string; actions?: ReactNode; eyebrow?: string; children?: ReactNode; slogan?: boolean; /** خلفية صورة الملعب ملوّنة بلون الثيم (الافتراضي) */ photo?: boolean; /** مسافة تحت حتى بطاقة تطلع فوك حافة الرأس */ overlap?: boolean }) {
   const s = useStyles();
   const c = useColors();
   const insets = useSafeAreaInsets();
   return (
-    <View style={[s.band, { paddingTop: insets.top + space.md }]}>
-      <Halftone rows={10} cols={13} color={c.headerDots} style={{ top: 10, ...fromLeft(8) }} />
+    <View style={[s.band, { paddingTop: insets.top + space.md }, overlap && { paddingBottom: space.xxl + 4 }]}>
+      {photo ? (
+        <>
+          <Image source={stadium} style={FILL} resizeMode="cover" accessibilityIgnoresInvertColors />
+          {/* الصورة بلون الثيم: أزرق، كحلي، بلاوغرانا، أو أبيض الريال (كتابته كحلية) */}
+          <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: c.headerBg, opacity: c.onHeader === '#FFFFFF' ? 0.55 : 0.72 }]} />
+        </>
+      ) : (
+        <Halftone rows={10} cols={13} color={c.headerDots} style={{ top: 10, ...fromLeft(8) }} />
+      )}
       <View style={s.stripeWide} pointerEvents="none" />
       <View style={s.stripeThin} pointerEvents="none" />
       <View style={s.bandRow}>
@@ -91,7 +101,7 @@ export function PageHeader({ title, subtitle, actions, eyebrow, children, slogan
           {eyebrow ? <Text style={s.bandEyebrow} numberOfLines={1}>{eyebrow}</Text> : null}
           {/* الشعار دائماً بسطر واحد: يصغر تلقائياً إذا الشاشة ضيقة أو خط الهاتف كبير */}
           <Text
-            style={[s.bandTitle, slogan && s.bandSlogan]}
+            style={[s.bandTitle, slogan && s.bandSlogan, photo && c.onHeader === '#FFFFFF' && s.onPhoto]}
             numberOfLines={1}
             adjustsFontSizeToFit={slogan}
             minimumFontScale={0.6}
@@ -419,7 +429,8 @@ export const useStyles = themed((c) => ({
   bandEyebrow: { ...type.caption, color: c.onHeaderMuted },
   bandTitle: { ...type.largeTitle, color: c.onHeader },
   // بالمتصفح ماكو تصغير تلقائي: الحجم يتبع عرض الشاشة
-  bandSlogan: { fontFamily: fonts.display, fontSize: Platform.OS === 'web' ? ('min(21px, 5.1vw)' as unknown as number) : 21, lineHeight: 36, flexShrink: 1 },
+  onPhoto: { textShadowColor: 'rgba(0,0,0,0.45)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 6 },
+  bandSlogan: { fontFamily: fonts.bold, fontSize: Platform.OS === 'web' ? ('min(21px, 5.2vw)' as unknown as number) : 21, lineHeight: 34, flexShrink: 1 },
   bandSubtitle: { ...type.caption, color: c.onHeaderMuted, marginTop: -4 },
   pageActions: { flexDirection: 'row', gap: space.sm, paddingBottom: 4 },
   iconBtn: { width: 44, height: 44, borderRadius: 14, backgroundColor: c.card, borderWidth: 2, borderColor: c.border, alignItems: 'center', justifyContent: 'center' },
@@ -479,3 +490,6 @@ export const useStyles = themed((c) => ({
   progressTrack: { height: 6, borderRadius: 3, backgroundColor: c.cardAlt, overflow: 'hidden' },
   progressFill: { height: 6, borderRadius: 3 },
 }));
+
+/** صورة تغطي العنصر كله (بالمتصفح absoluteFill وحده ما يكفي للصور) */
+const FILL = { position: 'absolute' as const, top: 0, left: 0, width: '100%' as const, height: '100%' as const };

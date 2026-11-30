@@ -3,6 +3,7 @@ import { PullRefreshScroll } from '../../components/PullRefreshScroll';
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { AdCarousel } from '../../components/AdCarousel';
+import { FeaturedVenueCard } from '../../components/FeaturedVenueCard';
 import { MatchRow } from '../../components/MatchRow';
 import { OfflineBanner, SkeletonList } from '../../components/feedback';
 import { Button, Empty, ErrorText, IconButton, PageHeader, SectionTitle, Text } from '../../components/ui';
@@ -32,6 +33,7 @@ export default function Home() {
   const { data, error, offline, loading, reload } = useAsync(() => api.listOpenMatches(), [], { cacheKey: 'open-matches' });
   const { data: notes, reload: reloadNotes } = useAsync(() => api.listNotifications(), []);
   const { data: ads, reload: reloadAds } = useAsync(() => api.listAds(), [], { cacheKey: 'ads' });
+  const { data: venues } = useAsync(() => api.listVenues(), [], { cacheKey: 'venues' });
   useFocusEffect(
     useCallback(() => {
       void reload();
@@ -50,6 +52,13 @@ export default function Home() {
   const dayMatches = filtered.filter((m) => new Date(m.starts_at).toDateString() === day.toDateString());
   const isFiltered = filtered.length !== (data ?? []).length;
   const hasUnread = (notes ?? []).some((n) => !n.read);
+  const featured = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const m of data ?? []) if (m.venue_id) counts.set(m.venue_id, (counts.get(m.venue_id) ?? 0) + 1);
+    const best = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
+    const venue = best && (venues ?? []).find((v) => v.id === best[0]);
+    return venue ? { venue, count: best[1] } : null;
+  }, [data, venues]);
   const hour = new Date(now).getHours();
   const firstName = (profile?.full_name ?? '').split(' ')[0];
 
@@ -63,6 +72,7 @@ export default function Home() {
             eyebrow={`${greetingFor(hour)}${firstName ? `، ${firstName}` : ''}`}
             title="المَلعب عَلينا واللِعب عَليك"
             slogan
+            overlap={!!featured}
             subtitle="جاهز ؟"
             actions={
               <>
@@ -79,6 +89,12 @@ export default function Home() {
             }
           />
         <View style={st.body}>
+        {/* الملعب المميّز: اللي بيه أكثر مباريات هالأسبوع — يطلع فوك حافة الرأس */}
+        {featured ? (
+          <View style={{ marginTop: -36 }}>
+            <FeaturedVenueCard venue={featured.venue} matches={featured.count} />
+          </View>
+        ) : null}
         {ads?.length ? <AdCarousel ads={ads} now={now} /> : null}
 
         {/* أيام الأسبوع: سبعة مربعات متساوية — الرقم وتحته اليوم */}

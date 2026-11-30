@@ -404,8 +404,8 @@ const PALETTES: Record<ThemeName, { light: Palette; dark: Palette }> = {
 /** لون نص العنوان على رأس الصفحة */
 export const headerText = (_c: Palette) => '#FFFFFF';
 
-/** خط العناوين الكوفي مسافته بين الكلمات ضيقة: نوسّعها حتى ما تلتصق الكلمات */
-export const wideSpaces = (t: string) => t.replace(/ /g, '\u2002');
+/** كانت توسّع المسافات للخط الكوفي — الخط هسه عادي فما تغيّر شي (باقية حتى ما نكسر الاستدعاءات) */
+export const wideSpaces = (t: string) => t;
 
 /**
  * مكان من اليسار «الحقيقي» للزخارف (الشريطين الأصفر والنقاط):
@@ -423,7 +423,7 @@ export const fonts = {
   semibold: 'ReadexPro_600SemiBold',
   bold: 'ReadexPro_700Bold',
   /** خط العناوين والأرقام الكبيرة (كوفي) */
-  display: 'ReemKufi_700Bold',
+  display: 'ReadexPro_700Bold',
 };
 
 /** المسافات: كلها من مضاعفات 4 */
