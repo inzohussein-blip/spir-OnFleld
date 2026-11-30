@@ -63,6 +63,8 @@ function Gate() {
   useEffect(() => {
     if (!ready) return;
     const first = segments[0] as string | undefined;
+    // صفحة الشروط والخصوصية عامة: تنفتح بدون تسجيل دخول
+    if (first === 'privacy') return;
     if (!userId) {
       if (first !== 'login') {
         if (pathname && pathname !== '/') pendingRef.current = pathname;
@@ -162,6 +164,7 @@ function Gate() {
         <Stack.Screen name="trials" options={{ title: 'اختبارات الأندية' }} />
         <Stack.Screen name="posts" options={{ title: 'المنشورات' }} />
         <Stack.Screen name="info" options={{ title: 'حول' }} />
+        <Stack.Screen name="privacy" options={{ title: 'الشروط والخصوصية' }} />
         <Stack.Screen name="stats" options={{ title: 'الإحصائيات' }} />
         <Stack.Screen name="notifications" options={{ title: 'الإشعارات' }} />
         <Stack.Screen name="suggest" options={{ title: 'اقترح مباراة' }} />

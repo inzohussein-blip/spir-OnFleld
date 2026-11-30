@@ -25,3 +25,15 @@ test('ملغية → ما ينضم حتى لو منضم أو التسجيل بع
   assert.deepEqual(matchAction({ ...base, status: 'cancelled' }, now), { kind: 'cancelled' });
   assert.deepEqual(matchAction({ ...base, status: 'cancelled', my_status: 'joined' }, now), { kind: 'cancelled' });
 });
+
+test('الانسحاب: لحد 6 ساعات قبل المباراة، والانتظار دائماً، والتراجع خلال 10 دقايق', async () => {
+  const { canWithdraw } = await import('./matchAction.ts');
+  const now = Date.UTC(2026, 10, 30, 12, 0);
+  const at = (h: number) => new Date(now + h * 3600_000).toISOString();
+  assert.equal(canWithdraw(at(7), 'joined', at(-24), now), true);
+  assert.equal(canWithdraw(at(6), 'joined', at(-24), now), true);
+  assert.equal(canWithdraw(at(5), 'joined', at(-24), now), false);
+  assert.equal(canWithdraw(at(2), 'waitlist', at(-24), now), true);
+  assert.equal(canWithdraw(at(2), 'joined', new Date(now - 5 * 60_000).toISOString(), now), true);
+  assert.equal(canWithdraw(at(2), 'joined', new Date(now - 15 * 60_000).toISOString(), now), false);
+});

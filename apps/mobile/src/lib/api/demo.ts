@@ -3,6 +3,7 @@ import type { Api, ProfileInput } from './types';
 import type { BusyRange } from '../slots';
 import { formatClock, toWesternDigits } from '../format';
 import { attributesFromRating, monthRange, overallOf, pickTeamOfWeek, pointsOf } from '../stats';
+import { canWithdraw, WITHDRAW_CLOSED_MSG } from '../matchAction';
 import type {
   StaffMember,
   UserRole,
@@ -616,6 +617,7 @@ export const demoApi: Api = {
     const m = d.matches.find((x) => x.id === id);
     const mine = m?.roster.find((r) => r.player_id === ME);
     if (!m || !mine || (mine.status !== 'joined' && mine.status !== 'waitlist')) return;
+    if (!canWithdraw(m.starts_at, mine.status, mine.joined_at, Date.now())) throw new Error(WITHDRAW_CLOSED_MSG);
     const was = mine.status;
     mine.status = 'left';
     mine.team = null;
