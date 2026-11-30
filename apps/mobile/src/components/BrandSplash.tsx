@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Animated, Easing, Image, Platform, Text, View } from 'react-native';
 import mark from '../../assets/splash-icon.png';
 import stadiumTall from '../../assets/stadium-tall.jpg';
+import { CoverPhoto } from './CoverPhoto';
 import { fromLeft } from '../theme';
 
 const ROYAL = '#1A23C9';
@@ -69,12 +70,12 @@ export function BrandSplash({
   return (
     <Animated.View style={{ flex: 1, backgroundColor: ROYAL, opacity: fade, overflow: 'hidden' }} accessibilityLabel="احجزلي بالملعب — جاري التحميل">
       {/* صورة الملعب بالكشافات، تقترب ببطء */}
-      <Animated.Image
-        source={stadiumTall}
-        resizeMode="cover"
-        style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, ...(Platform.OS === 'web' ? { width: '100%', height: '100%' } : null), opacity: intro.interpolate({ inputRange: [0, 0.6], outputRange: [0, 1], extrapolate: 'clamp' }), transform: [{ scale: zoom.interpolate({ inputRange: [0, 1], outputRange: [1.12, 1] }) }] }}
-        accessibilityIgnoresInvertColors
-      />
+      <Animated.View
+        pointerEvents="none"
+        style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, opacity: intro.interpolate({ inputRange: [0, 0.6], outputRange: [0, 1], extrapolate: 'clamp' }), transform: [{ scale: zoom.interpolate({ inputRange: [0, 1], outputRange: [1.12, 1] }) }] }}
+      >
+        <CoverPhoto source={stadiumTall} size={[720, 1280]} focusY={0.55} />
+      </Animated.View>
       {/* تعتيم أزرق من فوك وتحت حتى الشعار والكتابة يبينون */}
       <View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, backgroundImage: 'linear-gradient(180deg, rgba(14,24,120,0.55) 0%, rgba(14,24,120,0.25) 35%, rgba(8,14,60,0.45) 70%, rgba(6,10,40,0.85) 100%)' }} />
       <Animated.View pointerEvents="none" style={{ position: 'absolute', top: -60, ...fromLeft(-40), width: 70, height: 260, transform: [{ translateX: stripesX }, { skewX: '-14deg' }], backgroundColor: YELLOW }} />

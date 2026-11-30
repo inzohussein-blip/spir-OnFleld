@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { Image, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { CoverPhoto } from './CoverPhoto';
 import stadium from '../../assets/stadium-card.jpg';
 import type { Venue } from '../lib/types';
 import { fonts, themed, useColors } from '../theme';
@@ -25,7 +26,8 @@ export function FeaturedVenueCard({ venue, matches, onPressIn, onPress }: { venu
       accessibilityRole="button"
       accessibilityLabel={`${venue.name} — احجز`}
     >
-      <Image source={stadium} style={FILL} resizeMode="cover" accessibilityIgnoresInvertColors />
+      {/* الكرة يسار الصورة: نخليها ظاهرة */}
+      <CoverPhoto source={stadium} size={[1000, 557]} focusX={0} focusY={0.55} />
       {/* تعتيم من اليمين حتى الكتابة تنقرى والكرة تبين يسار */}
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, st.shade]} />
       <View style={st.chip}>
@@ -64,9 +66,3 @@ const useStyles = themed((c) => ({
   stat: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   statText: { color: '#FFFFFF', fontFamily: fonts.bold, fontSize: 13 },
 }));
-
-/**
- * صورة تغطي العنصر كله: بالهاتف absoluteFill (حواف 0) — النسب المئوية تنحسب من داخل الـ padding فتطلع ناقصة؛
- * وبالمتصفح نحتاج العرض والطول 100%.
- */
-const FILL = Platform.OS === 'web' ? { position: 'absolute' as const, top: 0, left: 0, width: '100%' as const, height: '100%' as const } : { position: 'absolute' as const, top: 0, bottom: 0, left: 0, right: 0 };

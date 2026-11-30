@@ -13,7 +13,8 @@ import {
   type TextProps,
   type ViewStyle,
 } from 'react-native';
-import { Image, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { CoverPhoto } from './CoverPhoto';
 import stadium from '../../assets/stadium.jpg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { toWesternDigits } from '../lib/format';
@@ -87,7 +88,7 @@ export function PageHeader({ title, subtitle, actions, eyebrow, children, slogan
     <View style={[s.band, { paddingTop: insets.top + space.md }, overlap && { paddingBottom: space.xxl + 4 }]}>
       {photo ? (
         <>
-          <Image source={stadium} style={FILL} resizeMode="cover" accessibilityIgnoresInvertColors />
+          <CoverPhoto source={stadium} size={[1200, 516]} focusY={0.35} />
           {/* الصورة بلون الثيم: أزرق، كحلي، بلاوغرانا، أو أبيض الريال (كتابته كحلية) */}
           <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: c.headerBg, opacity: c.onHeader === '#FFFFFF' ? 0.55 : 0.72 }]} />
         </>
@@ -490,9 +491,3 @@ export const useStyles = themed((c) => ({
   progressTrack: { height: 6, borderRadius: 3, backgroundColor: c.cardAlt, overflow: 'hidden' },
   progressFill: { height: 6, borderRadius: 3 },
 }));
-
-/**
- * صورة تغطي العنصر كله: بالهاتف absoluteFill (حواف 0) — النسب المئوية تنحسب من داخل الـ padding فتطلع ناقصة؛
- * وبالمتصفح نحتاج العرض والطول 100%.
- */
-const FILL = Platform.OS === 'web' ? { position: 'absolute' as const, top: 0, left: 0, width: '100%' as const, height: '100%' as const } : { position: 'absolute' as const, top: 0, bottom: 0, left: 0, right: 0 };
