@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Animated, PanResponder, Platform, Pressable, View, type LayoutChangeEvent } from 'react-native';
 import { shareInvite } from '../lib/share';
 import { useSession } from '../lib/session';
-import type { Ad } from '../lib/types';
+import type { Ad, Venue } from '../lib/types';
 import { themed } from '../theme';
 import { AD_HEIGHT, AdBanner } from './AdBanner';
+import { FeaturedVenueCard } from './FeaturedVenueCard';
 
 const ROTATE_MS = 6000;
 /** بعد ما يلمس اللاعب الإعلان، التبديل التلقائي يوقف هالمدة */
@@ -21,11 +22,12 @@ const NATIVE = Platform.OS !== 'web';
  * - السحب لليسار = اللي بعده، ولليمين = اللي قبله. بالأطراف يقاوم شوية مثل المطاط.
  * - الضغطة (بدون سحب) تفتح الإعلان، والتمرير العمودي يبقى للصفحة.
  */
-export function AdCarousel({ ads, now }: { ads: Ad[]; now: number }) {
+export function AdCarousel({ ads, now, lead }: { ads: Ad[]; now: number; /** بطاقة أولى قبل الإعلانات (الملعب المميّز) */ lead?: { venue: Venue; matches: number } | null }) {
   const st = useStyles();
   const router = useRouter();
   const { profile } = useSession();
-  const count = ads.length;
+  const slides = [...(lead ? [{ kind: 'lead' as const, id: `venue-${lead.venue.id}` }] : []), ...ads.map((ad) => ({ kind: 'ad' as const, id: ad.id, ad }))];
+  const count = slides.length;
   const [width, setWidth] = useState(0);
   const [index, setIndex] = useState(0);
   const [held, setHeld] = useState(false);
@@ -132,22 +134,34 @@ export function AdCarousel({ ads, now }: { ads: Ad[]; now: number }) {
       <View style={st.viewport} onLayout={onLayout} {...pan.panHandlers}>
         {width ? (
           <Animated.View style={[st.track, { transform: [{ translateX: x }] }]}>
-            {ads.map((ad, i) => {
+            {slides.map((slide, i) => {
               // البطاقات اللي جنب المعروضة تصغر وتخفت شوية
               const range = [-(i + 1) * step, -i * step, -(i - 1) * step];
               const scale = x.interpolate({ inputRange: range, outputRange: [0.92, 1, 0.92], extrapolate: 'clamp' });
               const opacity = x.interpolate({ inputRange: range, outputRange: [0.6, 1, 0.6], extrapolate: 'clamp' });
               return (
-                <Animated.View key={ad.id} style={{ width, marginRight: i < count - 1 ? GAP : 0, opacity, transform: [{ scale }] }}>
-                  <AdBanner
-                    ad={ad}
-                    now={now}
-                    onPressIn={() => {
-                      draggedRef.current = false;
-                      hold();
-                    }}
-                    onPress={ad.link ? () => !draggedRef.current && open(ad) : undefined}
-                  />
+                <Animated.View key={slide.id} style={{ width, marginRight: i < count - 1 ? GAP : 0, opacity, transform: [{ scale }] }}>
+                  {slide.kind === 'lead' && lead ? (
+                    <FeaturedVenueCard
+                      venue={lead.venue}
+                      matches={lead.matches}
+                      onPressIn={() => {
+                        draggedRef.current = false;
+                        hold();
+                      }}
+                      onPress={() => !draggedRef.current && router.push({ pathname: '/venue/[id]', params: { id: lead.venue.id } })}
+                    />
+                  ) : slide.kind === 'ad' ? (
+                    <AdBanner
+                      ad={slide.ad}
+                      now={now}
+                      onPressIn={() => {
+                        draggedRef.current = false;
+                        hold();
+                      }}
+                      onPress={slide.ad.link ? () => !draggedRef.current && open(slide.ad) : undefined}
+                    />
+                  ) : null}
                 </Animated.View>
               );
             })}
@@ -156,7 +170,7 @@ export function AdCarousel({ ads, now }: { ads: Ad[]; now: number }) {
       </View>
       {count > 1 ? (
         <View style={st.dots}>
-          {ads.map((a, i) => (
+          {slides.map((a, i) => (
             <Pressable
               key={a.id}
               onPress={() => {
@@ -165,7 +179,7 @@ export function AdCarousel({ ads, now }: { ads: Ad[]; now: number }) {
               }}
               hitSlop={8}
               accessibilityRole="button"
-              accessibilityLabel={`الإعلان ${i + 1}`}
+              accessibilityLabel={a.kind === 'lead' && lead ? lead.venue.name : `الإعلان ${i + (lead ? 0 : 1)}`}
               accessibilityState={{ selected: i === index }}
             >
               <View style={[st.dot, i === index && st.dotOn]} />

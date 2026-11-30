@@ -404,8 +404,8 @@ const PALETTES: Record<ThemeName, { light: Palette; dark: Palette }> = {
 /** لون نص العنوان على رأس الصفحة */
 export const headerText = (_c: Palette) => '#FFFFFF';
 
-/** خط العناوين الكوفي مسافته بين الكلمات ضيقة: نوسّعها حتى ما تلتصق الكلمات */
-export const wideSpaces = (t: string) => t.replace(/ /g, '\u2002');
+/** كانت توسّع المسافات للخط الكوفي — الخط هسه عادي فما تغيّر شي (باقية حتى ما نكسر الاستدعاءات) */
+export const wideSpaces = (t: string) => t;
 
 /**
  * مكان من اليسار «الحقيقي» للزخارف (الشريطين الأصفر والنقاط):
@@ -423,7 +423,7 @@ export const fonts = {
   semibold: 'ReadexPro_600SemiBold',
   bold: 'ReadexPro_700Bold',
   /** خط العناوين والأرقام الكبيرة (كوفي) */
-  display: 'ReemKufi_700Bold',
+  display: 'ReadexPro_700Bold',
 };
 
 /** المسافات: كلها من مضاعفات 4 */
@@ -456,13 +456,15 @@ interface ThemeState {
 
 const KEY = 'balmalaab-theme';
 const THEME_KEY = 'balmalaab-theme-name';
-const ThemeContext = createContext<ThemeState>({ mode: 'light', scheme: 'light', colors: light, setMode: () => {}, theme: 'royal', setTheme: () => {} });
+// الثيم الافتراضي: الأسود (كحلي وأصفر) — اللاعب يكدر يغيّره من حسابي
+const DEFAULT_THEME: ThemeName = 'black';
+const ThemeContext = createContext<ThemeState>({ mode: 'light', scheme: 'light', colors: blackLight, setMode: () => {}, theme: DEFAULT_THEME, setTheme: () => {} });
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const system = useColorScheme();
   // الافتراضي فاتح؛ اللاعب يكدر يختار «حسب الجهاز» أو «داكن» من حسابي
   const [mode, setMode] = useState<ThemeMode>('light');
-  const [theme, setTheme] = useState<ThemeName>('royal');
+  const [theme, setTheme] = useState<ThemeName>(DEFAULT_THEME);
 
   useEffect(() => {
     AsyncStorage.getItem(KEY)
