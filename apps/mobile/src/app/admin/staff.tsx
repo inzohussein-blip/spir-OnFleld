@@ -10,7 +10,7 @@ import { fonts, themed, useColors } from '../../theme';
 
 /**
  * المدير ← الموظفين: يعيّن لاعب كموظف برقمه العام (ID)، أو يشيله.
- * الموظف يدير المباريات بس: ينشئها، يلغيها، يقسّم الفريقين، يسجّل النتيجة ويسكّرها.
+ * الموظف يراقب الحجوزات بس: يشوف المباريات ومنو حاجز، يسجّل الحضور ويسكّر المباراة ويسجّل النتيجة.
  */
 export default function StaffAdmin() {
   const c = useColors();
@@ -41,7 +41,7 @@ export default function StaffAdmin() {
       <Card>
         <Text style={{ fontFamily: fonts.bold, fontSize: 16 }}>عيّن موظف</Text>
         <Text variant="small" style={{ color: c.muted }}>
-          اكتب رقم اللاعب (ID) من «حسابي». الموظف يدير المباريات بس: ينشئ، يلغي، يقسّم الفريقين، يسجّل النتيجة ويسكّر المباراة. ما يشوف الأرباح ولا الإعلانات ولا الإعدادات.
+          اكتب رقم اللاعب (ID) من «حسابي». الموظف يراقب الحجوزات بس: يشوف المباريات ومنو حاجز، يسجّل الحضور ويسكّر المباراة ويسجّل النتيجة. ما ينشئ ولا يلغي مباريات، وما يشوف الأرباح ولا الإعلانات ولا الإعدادات.
         </Text>
         <Input value={code} onChangeText={(v) => setCode(normalizePublicId(v))} placeholder="رقم اللاعب" keyboardType="number-pad" maxLength={10} accessibilityLabel="رقم اللاعب" />
         <Button title="عيّنه موظف" icon="person-add-outline" loading={busy === code && !!code} disabled={!code} onPress={() => void setStaff(code, true)} />

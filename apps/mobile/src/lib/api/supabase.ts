@@ -357,9 +357,9 @@ export function createSupabaseApi(url: string, anonKey: string): Api {
         const m: any = data?.[0];
         return m ? { sender_name: m.sender?.role === 'admin' ? 'إدارة بالملعب' : m.sender?.full_name ?? '', body: m.body, created_at: m.created_at } : null;
       };
-      const [g, a, sp] = await Promise.all([last('general'), last('announcements'), last('support')]);
+      // المحادثة العامة انلغت: بس تبليغات الإدارة والتواصل الخاص ويّا الإدارة
+      const [a, sp] = await Promise.all([last('announcements'), last('support')]);
       return [
-        { id: 'general', title: 'المحادثة العامة', subtitle: 'نقاشات اللاعبين', last_message: g, important: false, can_post: true },
         { id: 'announcements', title: 'التبليغات', subtitle: 'إعلانات رسمية من الإدارة', last_message: a, important: true, can_post: false },
         { id: 'support', title: 'محادثة الإدارة', subtitle: 'تواصل خاص ومباشر مع الإدارة', last_message: sp, important: false, can_post: true },
       ];

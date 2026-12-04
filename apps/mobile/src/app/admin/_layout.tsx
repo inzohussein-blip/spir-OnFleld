@@ -6,13 +6,13 @@ import { api } from '../../lib/api';
 import { useAsync } from '../../lib/session';
 import { fonts, headerText, useColors } from '../../theme';
 
-/** صفحات إدارة المباريات: يدخلها الموظف والمدير، ومن الهاتف كمان (الموظف بالملعب) */
-const STAFF_ROUTES = new Set(['index', 'new-match', 'matches']);
+/** صفحات مراقبة الحجوزات: يدخلها الموظف والمدير، ومن الهاتف كمان (الموظف بالملعب) */
+const STAFF_ROUTES = new Set(['index', 'matches']);
 
 /**
  * لوحة التحكم:
  * - المدير: كل الصفحات (الباقي على المتصفح بس)
- * - الموظف: إدارة المباريات بس
+ * - الموظف: مراقبة الحجوزات بس (قائمة المباريات، منو حاجز، الحضور والتسكير والنتيجة)
  * في الوضع التجريبي مفتوحة للتجربة.
  */
 export default function AdminLayout() {
@@ -28,7 +28,7 @@ export default function AdminLayout() {
   if (!isStaff || (!isAdmin && !staffPage)) {
     return (
       <View style={{ flex: 1, backgroundColor: c.bg }}>
-        <Empty title={isStaff ? 'هاي الصفحة للمدير بس' : 'هاي الصفحة للإدارة فقط'} hint={isStaff ? 'حساب الموظف يدير المباريات بس' : 'سجّل دخول بحساب مدير أو موظف'} icon="lock-closed-outline" />
+        <Empty title={isStaff ? 'هاي الصفحة للمدير بس' : 'هاي الصفحة للإدارة فقط'} hint={isStaff ? 'حساب الموظف لمراقبة الحجوزات بس' : 'سجّل دخول بحساب مدير أو موظف'} icon="lock-closed-outline" />
       </View>
     );
   }
@@ -43,9 +43,9 @@ export default function AdminLayout() {
         contentStyle: { backgroundColor: c.bg },
       }}
     >
-      <Stack.Screen name="index" options={{ title: isAdmin ? 'لوحة التحكم' : 'لوحة الموظفين' }} />
+      <Stack.Screen name="index" options={{ title: isAdmin ? 'لوحة التحكم' : 'مراقبة الحجوزات' }} />
       <Stack.Screen name="new-match" options={{ title: 'مباراة جديدة' }} />
-      <Stack.Screen name="matches" options={{ title: 'إدارة المباريات' }} />
+      <Stack.Screen name="matches" options={{ title: isAdmin ? 'إدارة المباريات' : 'الحجوزات' }} />
       <Stack.Screen name="staff" options={{ title: 'الموظفين' }} />
       <Stack.Screen name="suggestions" options={{ title: 'اقتراحات اللاعبين' }} />
       <Stack.Screen name="venues" options={{ title: 'الملاعب والصور والمواقع' }} />

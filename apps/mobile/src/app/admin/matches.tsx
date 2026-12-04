@@ -31,6 +31,8 @@ export default function StaffMatches() {
   const c = useColors();
   const st = useStyles();
   const [filter, setFilter] = useState<Filter>('upcoming');
+  const role = useAsync(() => api.myRole(), []);
+  const isAdmin = role.data === 'admin';
   const { data, loading, error, reload } = useAsync(() => api.staffListMatches(), []);
   useFocusEffect(
     useCallback(() => {
@@ -76,7 +78,7 @@ export default function StaffMatches() {
         <Stat value={counts.players} label="لاعب منضم" />
         <Stat value={counts.full} label="مكتملة" />
       </View>
-      <Button title="مباراة جديدة" icon="add-circle-outline" onPress={() => router.push('/admin/new-match')} />
+      {isAdmin ? <Button title="مباراة جديدة" icon="add-circle-outline" onPress={() => router.push('/admin/new-match')} /> : null}
       <Segmented<Filter>
         value={filter}
         onChange={setFilter}
