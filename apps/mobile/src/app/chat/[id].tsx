@@ -13,7 +13,8 @@ const TITLES: Record<ChannelKind, string> = { general: 'المحادثة الع�
 
 export default function ChatRoom() {
   const { id } = useLocalSearchParams<{ id: ChannelKind }>();
-  const channel: ChannelKind = id === 'announcements' || id === 'support' ? id : 'general';
+  // المحادثة العامة انلغت — أي رابط قديم يفتح محادثة الإدارة
+  const channel: ChannelKind = id === 'announcements' ? 'announcements' : 'support';
   const c = useColors();
   const st = useStyles();
   const { userId } = useSession();

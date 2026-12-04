@@ -9,8 +9,8 @@ import { fonts, themed, useColors } from '../../theme';
 
 // staff: يظهر للموظف كمان (إدارة المباريات بس) — الباقي للمدير
 const LINKS: { title: string; hint: string; icon: IconName; href: Href; staff?: boolean }[] = [
-  { title: 'مباراة جديدة', hint: 'اختار الملعب والوقت وموعد فتح التسجيل', icon: 'add-circle-outline', href: '/admin/new-match', staff: true },
-  { title: 'إدارة المباريات', hint: 'كل المباريات الجاية: الامتلاء، الخصم، الإلغاء، والتسكير', icon: 'football-outline', href: '/admin/matches', staff: true },
+  { title: 'مباراة جديدة', hint: 'اختار الملعب والوقت وموعد فتح التسجيل', icon: 'add-circle-outline', href: '/admin/new-match' },
+  { title: 'المباريات والحجوزات', hint: 'كل المباريات الجاية: منو حاجز، الامتلاء، الحضور، والتسكير', icon: 'football-outline', href: '/admin/matches', staff: true },
   { title: 'اقتراحات اللاعبين', hint: 'حوّل الاقتراح لمباراة بضغطة', icon: 'bulb-outline', href: '/admin/suggestions' },
   { title: 'الملاعب والصور والمواقع', hint: 'ارفع صورة لكل ملعب وحدد مكانه على الخريطة', icon: 'images-outline', href: '/admin/venues' },
   { title: 'الأرباح والامتلاء', hint: 'مدخول كل ملعب وكل يوم، الغياب، وساعات فارغة تستاهل عروض', icon: 'bar-chart-outline', href: '/admin/revenue' },
@@ -47,7 +47,7 @@ export default function AdminHome() {
 
   return (
     <ScrollView contentContainerStyle={st.page}>
-      {role.data === 'staff' ? <Badge label="حساب موظف — إدارة المباريات" tone="green" /> : null}
+      {role.data === 'staff' ? <Badge label="حساب موظف — مراقبة الحجوزات" tone="green" /> : null}
       {api.isDemo ? <Badge label="وضع تجريبي — لوحة التحكم مفتوحة للتجربة" tone="yellow" /> : null}
       <View style={st.stats}>
         <View style={st.stat}>

@@ -101,7 +101,9 @@ export default function MatchScreen() {
   const mine = m.roster.find((r) => r.player_id === userId);
   const isOrganizer = m.organizer_id === userId;
   // الموظف والمدير يديرون أي مباراة
+  // الموظف يراقب الحجوزات: الحضور والتسكير والنتيجة. الإلغاء للمدير بس
   const isStaff = role.data === 'staff' || role.data === 'admin';
+  const isAdmin = role.data === 'admin';
   const canManage = isOrganizer || isStaff;
   const cancelled = m.status === 'cancelled';
   const started = new Date(m.starts_at).getTime() < now;
@@ -314,7 +316,7 @@ export default function MatchScreen() {
             {finished && mine?.status === 'joined' ? (
               <SmallAction icon="star-outline" label="قيّم اللاعبين" onPress={() => router.push({ pathname: '/match/rate', params: { id: m.id } })} />
             ) : null}
-            {isStaff && !finished && !cancelled && !m.closed_at ? (
+            {isAdmin && !finished && !cancelled && !m.closed_at ? (
               <SmallAction
                 icon="close-circle-outline"
                 danger

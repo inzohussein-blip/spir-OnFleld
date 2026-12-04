@@ -777,7 +777,6 @@ export const demoApi: Api = {
       return m ? { sender_name: m.sender_name, body: m.body, created_at: m.created_at } : null;
     };
     return [
-      { id: 'general', title: 'المحادثة العامة', subtitle: 'نقاشات اللاعبين', last_message: last('general'), important: false, can_post: true },
       { id: 'announcements', title: 'التبليغات', subtitle: 'إعلانات رسمية من الإدارة', last_message: last('announcements'), important: true, can_post: false },
       { id: 'support', title: 'محادثة الإدارة', subtitle: 'تواصل خاص ومباشر مع الإدارة', last_message: last('support'), important: false, can_post: true },
     ];

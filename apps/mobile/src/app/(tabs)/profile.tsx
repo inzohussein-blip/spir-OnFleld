@@ -149,7 +149,7 @@ export default function Profile() {
           <ListRow icon="bulb-outline" title="اقترح مباراة" onPress={go('/suggest')} />
           {showOwner ? <ListRow icon="business-outline" title="ملاعبي (صاحب الملعب)" onPress={go('/owner')} /> : null}
           {showAdmin ? <ListRow icon="speedometer-outline" title="لوحة التحكم (للإدارة)" onPress={go('/admin')} /> : null}
-          {isStaff && !showAdmin ? <ListRow icon="football-outline" title="لوحة الموظفين: إدارة المباريات" onPress={go('/admin')} /> : null}
+          {isStaff && !showAdmin ? <ListRow icon="football-outline" title="مراقبة الحجوزات (للموظفين)" onPress={go('/admin')} /> : null}
         </ListGroup>
 
         <ListGroup title="الإعدادات">
