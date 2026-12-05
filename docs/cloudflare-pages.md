@@ -12,7 +12,9 @@
 
 ---
 
-## 1) ربط المستودع بـ Cloudflare Pages (مرة وحدة)
+## 1) ربط المستودع بـ Cloudflare (مرة وحدة)
+
+> **إذا فتحتلك شاشة Workers** («Set up your application»): Build command `npm run build:web`، Deploy command `npx wrangler deploy`، وبـ Advanced settings: Path `apps/mobile` والمتغيرات تحت **Build variables**. ملف `apps/mobile/wrangler.jsonc` يكمّل الباقي. الخطوات تحت لشاشة Pages.
 
 1. ادخل [dash.cloudflare.com](https://dash.cloudflare.com) ← **Workers & Pages ← Create ← Pages ← Connect to Git**.
 2. اختار المستودع `spir-OnFleld`، والفرع `claude/nifty-goodall-e5gfnl` (الفرع الرئيسي).

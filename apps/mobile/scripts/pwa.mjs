@@ -42,8 +42,8 @@ html = html.replace('<html lang="ar">', '<html lang="ar" dir="rtl">');
 writeFileSync(indexUrl, html);
 // GitHub Pages: أي مسار غير موجود يفتح التطبيق نفسه (توجيه داخلي)
 // GitHub Pages: 404.html = نسخة من التطبيق حتى الروابط الداخلية تشتغل.
-// Cloudflare Pages (CF_PAGES=1): بدون 404.html يشتغل وضع «تطبيق صفحة وحدة» تلقائياً ويرجّع index.html
-if (!process.env.CF_PAGES) copyFileSync(indexUrl, new URL('404.html', dist));
+// Cloudflare (Pages: CF_PAGES، Workers: WORKERS_CI): بدون 404.html، وضع «تطبيق صفحة وحدة» يرجّع index.html
+if (!process.env.CF_PAGES && !process.env.WORKERS_CI) copyFileSync(indexUrl, new URL('404.html', dist));
 // رقم البناء المنشور: التطبيق يقارنه برقمه حتى يعرف إذا أكو نسخة أحدث (صفحة «حول»)
 const app = JSON.parse(readFileSync(new URL('../app.json', import.meta.url), 'utf8')).expo;
 writeFileSync(new URL('version.json', dist), JSON.stringify({ version: app.version, build: process.env.EXPO_PUBLIC_BUILD_ID || null }));
