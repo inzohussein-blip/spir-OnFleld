@@ -117,6 +117,8 @@ const publicIdOf = (i: number) => String(2400100 + i * 7919);
 
 interface DB {
   signedIn: boolean;
+  /** رقم موبايل اللاعب (بدون تحقق) */
+  myPhone?: string | null;
   profiles: Profile[];
   attributes: Record<string, Attributes>;
   venues: Venue[];
@@ -523,6 +525,14 @@ export const demoApi: Api = {
   async currentUserId() {
     return (await db()).signedIn ? ME : null;
   },
+  async signInWithGoogle() {
+    await delay();
+    (await db()).signedIn = true;
+    await save();
+  },
+  async getMyPhone() {
+    return (await db()).myPhone ?? null;
+  },
   async sendOtp(phone) {
     await delay();
     if (toWesternDigits(phone).replace(/\D/g, '').length < 10) throw new Error('رقم الهاتف مو صحيح');
@@ -544,9 +554,11 @@ export const demoApi: Api = {
   },
   async saveProfile(input: ProfileInput) {
     const d = await db();
+    const { phone, ...profile } = input;
+    if (phone !== undefined) d.myPhone = phone;
     const existing = d.profiles.find((p) => p.id === ME);
-    if (existing) Object.assign(existing, input);
-    else d.profiles.push({ id: ME, ...input, skill_rating: 3, reliability_score: 100, matches_played: 0, public_id: ME_PUBLIC_ID });
+    if (existing) Object.assign(existing, profile);
+    else d.profiles.push({ id: ME, ...profile, skill_rating: 3, reliability_score: 100, matches_played: 0, public_id: ME_PUBLIC_ID });
     await save();
   },
   async listVenues() {
