@@ -66,3 +66,22 @@ if (existsSync(nm)) {
   };
   walk(dist);
 }
+
+// الخطوط والأيقونات تبدي تتحمّل وية الصفحة نفسها (مو بعد ملف الـ JS الكبير)، حتى ما ينتهي وقتها على النت الضعيف
+const fontFiles = [];
+const findFonts = (dir, rel) => {
+  for (const name of readdirSync(dir)) {
+    const f = new URL(name, dir);
+    if (statSync(f).isDirectory()) findFonts(new URL(`${name}/`, dir), `${rel}${name}/`);
+    else if (/(ReadexPro_(400Regular|600SemiBold|700Bold)|Ionicons)\.[0-9a-f]+\.ttf$/.test(name)) fontFiles.push(`${base}/${rel}${name}`);
+  }
+};
+if (existsSync(new URL('assets/', dist))) findFonts(new URL('assets/', dist), 'assets/');
+const preload = fontFiles.map((u) => `<link rel="preload" href="${u}" as="font" type="font/ttf" crossorigin>`).join('\n');
+for (const page of ['index.html', '404.html']) {
+  const f = new URL(page, dist);
+  if (!existsSync(f) || !preload) continue;
+  const h = readFileSync(f, 'utf8');
+  if (!h.includes('rel="preload" href')) writeFileSync(f, h.replace('</head>', `${preload}\n</head>`));
+}
+console.log('PWA: preload', fontFiles.length, 'fonts');
