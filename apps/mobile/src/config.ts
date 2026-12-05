@@ -13,4 +13,4 @@ export const CONTACT = {
  * رابط نسخة الويب — تُستخدم بروابط دعوة المباريات حتى تنفتح لأي شخص.
  * غيّره إذا استضفت التطبيق على نطاق خاص.
  */
-export const WEB_URL = 'https://inzohussein-blip.github.io/spir-OnFleld';
+export const WEB_URL = 'https://ehjezly.pages.dev';

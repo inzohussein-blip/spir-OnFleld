@@ -74,7 +74,6 @@
      - `balmalaab://auth` ← لتطبيق الأندرويد.
      - `https://app.ehjezly.com/**` ← لنسخة الويب على Cloudflare.
      - `https://*.pages.dev/**` ← لروابط المعاينة.
-     - `https://inzohussein-blip.github.io/spir-OnFleld/**` ← إذا بقيت نسخة GitHub Pages.
 3. **Authentication ← Sign In / Providers ← Phone**: اتركه **مطفي**، لأن ما نحتاج رسائل SMS.
 4. شغّل ملف `supabase/migrations/0016_google_login_phone.sql`. أو إذا قاعدة البيانات جديدة، شغّل `supabase/setup.sql` كامل لأن 0016 داخله.
 
