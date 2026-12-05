@@ -1,4 +1,6 @@
 import { ReadexPro_400Regular, ReadexPro_600SemiBold, ReadexPro_700Bold, useFonts } from '@expo-google-fonts/readex-pro';
+import { Ionicons } from '@expo/vector-icons';
+import * as Font from 'expo-font';
 import { StackHeader } from '../components/StackHeader';
 import { Stack, usePathname, useRouter, useSegments, type ErrorBoundaryProps, type Href } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -193,7 +195,29 @@ function Gate() {
 const SPLASH_MS = 2300;
 
 export default function RootLayout() {
-  const [fontsLoaded, fontError] = useFonts({ ReadexPro_400Regular, ReadexPro_600SemiBold, ReadexPro_700Bold });
+  // الأيقونات ويا الخطوط: إذا ما تحمّلت قبل ما تنرسم، مكتبة الأيقونات تتركها فارغة للأبد
+  const [fontsLoaded, fontError] = useFonts({ ReadexPro_400Regular, ReadexPro_600SemiBold, ReadexPro_700Bold, ...Ionicons.font });
+  // نت ضعيف: التحميل الأول ممكن ينتهي وقته. نعيد المحاولة، ولما تنجح نعيد رسم التطبيق حتى تطلع الأيقونات
+  const [fontKey, setFontKey] = useState(0);
+  useEffect(() => {
+    if (!fontError) return;
+    let alive = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const retry = (n: number) => {
+      Font.loadAsync({ ReadexPro_400Regular, ReadexPro_600SemiBold, ReadexPro_700Bold, ...Ionicons.font })
+        .then(() => {
+          if (alive) setFontKey((k) => k + 1);
+        })
+        .catch(() => {
+          if (alive && n < 5) timer = setTimeout(() => retry(n + 1), 3000);
+        });
+    };
+    retry(0);
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+    };
+  }, [fontError]);
   const [minDone, setMinDone] = useState(false);
   // إذا الخط ما تحمّل (شبكة ضعيفة أو ملف ناقص) ما نعلّق على شاشة الترحيب: بعد 8 ثواني نكمّل بخط النظام
   const [fontTimeout, setFontTimeout] = useState(false);
@@ -213,7 +237,7 @@ export default function RootLayout() {
     <ThemeProvider>
       <View style={{ flex: 1 }}>
         {loaded ? (
-          <SessionProvider>
+          <SessionProvider key={fontKey}>
             <ToastProvider>
               <Gate />
             </ToastProvider>
