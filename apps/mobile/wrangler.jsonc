@@ -1,0 +1,11 @@
+// نشر نسخة الويب على Cloudflare Workers (ملفات ثابتة): البناء بـ npm run build:web يطلع بـ dist
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ehjezly",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // أي رابط داخلي (/match/…، /admin) يفتح التطبيق
+    "not_found_handling": "single-page-application"
+  }
+}

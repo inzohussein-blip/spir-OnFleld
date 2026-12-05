@@ -3,7 +3,7 @@
 منصة عربية لحجز ساحات كرة القدم (خماسي / سباعي / أي عدد)، وتنظيم المباريات، وتجهيز الفرق، وتقييم اللاعبين.
 
 - 📱 **تطبيق اللاعبين** (`apps/mobile`): أندرويد + ويب آب (PWA) للآيفون — كود واحد بـ Expo.
-- 🗄️ **الخلفية** (`supabase/`): PostgreSQL + مصادقة OTP + صلاحيات RLS.
+- 🗄️ **الخلفية** (`supabase/`): PostgreSQL + الدخول بحساب Google + صلاحيات RLS.
 - 📄 [خطة المشروع الكاملة](docs/PLAN.md)
 
 ## تنزيل تطبيق الأندرويد (APK)
@@ -32,29 +32,30 @@
 
 ملاحظة: النسخ اللي بُنيت يدوياً (Run workflow) ما تنشر بـ Releases، فما تظهر كتحديث.
 
-## نسخة الآيفون (ويب آب)
+## نسخة الويب والآيفون
 
-1. في إعدادات المستودع: **Settings ← Pages ← Source: GitHub Actions** (مرة واحدة).
-2. بعد كل دمج في الفرع الرئيسي (أو تشغيل **Actions ← Web App (PWA) ← Run workflow**) يُنشر التطبيق على `https://<اسم-المستخدم>.github.io/spir-OnFleld/`.
-3. على الآيفون: افتح الرابط في Safari ← زر المشاركة ← **إضافة إلى الشاشة الرئيسية**.
+- منشورة على **Cloudflare Pages**: https://ehjezly.pages.dev. كل دمج بالفرع الرئيسي ينشر تلقائياً، والتفاصيل بـ [docs/cloudflare-pages.md](docs/cloudflare-pages.md).
+- على الآيفون: افتح الرابط في Safari ← زر المشاركة ← **إضافة إلى الشاشة الرئيسية**.
 
 ## الوضع التجريبي وربط Supabase
 
-بدون إعداد، يعمل التطبيق **بوضع تجريبي** ببيانات وهمية على الجهاز (رمز الدخول: `1234`).
+بدون إعداد، يعمل التطبيق **بوضع تجريبي** ببيانات وهمية على الجهاز (زر Google يدخل مباشرة).
 
 للربط بقاعدة بيانات حقيقية:
 
 > **الدليل الكامل خطوة بخطوة:** [docs/supabase-setup.md](docs/supabase-setup.md)
 
 1. أنشئ مشروعاً على [supabase.com](https://supabase.com) ونفّذ الملف `supabase/setup.sql` (كل الجداول بملف واحد) بـ SQL Editor.
-2. فعّل الدخول برقم الهاتف (Authentication ← Providers ← Phone) واربطه بمزوّد SMS.
+2. فعّل الدخول بحساب Google (Authentication ← Providers ← Google). التفاصيل بـ [docs/cloudflare-pages.md](docs/cloudflare-pages.md).
 3. أضف في **Settings ← Secrets and variables ← Actions**:
    - `EXPO_PUBLIC_SUPABASE_URL`
    - `EXPO_PUBLIC_SUPABASE_ANON_KEY`
 
+> **استضافة نسخة الويب على Cloudflare Pages:** [docs/cloudflare-pages.md](docs/cloudflare-pages.md)
+
 ## لوحة التحكم (للإدارة)
 
-إنشاء المباريات صار من لوحة التحكم فقط، وهي تنفتح بالمتصفح على `/admin`. مثلاً: `https://<اسم-المستخدم>.github.io/spir-OnFleld/admin`.
+إنشاء المباريات صار من لوحة التحكم فقط، وهي تنفتح بالمتصفح على `/admin`. مثلاً: `https://ehjezly.pages.dev/admin`.
 
 - **مباراة جديدة:** تختار الملعب، واليوم، والساعة (الساعات المحجوزة تبين معطّلة)، والمدة، والعدد، والمستوى، وموعد فتح التسجيل.
 - **اقتراحات اللاعبين:** اللاعبين يقترحون مباريات من «حسابي ← اقترح مباراة». تحوّل الاقتراح لمباراة بضغطة، وصاحبه يوصله إشعار.

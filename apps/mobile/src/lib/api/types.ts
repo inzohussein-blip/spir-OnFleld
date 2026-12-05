@@ -50,12 +50,18 @@ export interface ProfileInput {
   full_name: string;
   city: string;
   preferred_position: Position;
+  /** رقم الموبايل 07XXXXXXXXX — بدون تحقق، للتواصل بس (ما يظهر للاعبين) */
+  phone?: string | null;
 }
 
 /** واجهة موحّدة للبيانات: تنفيذ تجريبي محلي، وتنفيذ حقيقي عبر Supabase. */
 export interface Api {
   readonly isDemo: boolean;
   currentUserId(): Promise<string | null>;
+  /** الدخول بحساب Google (الطريقة الأساسية) */
+  signInWithGoogle(): Promise<void>;
+  /** رقم الموبايل المحفوظ للاعب الحالي */
+  getMyPhone(): Promise<string | null>;
   sendOtp(phone: string): Promise<void>;
   verifyOtp(phone: string, code: string): Promise<void>;
   signOut(): Promise<void>;

@@ -38,18 +38,15 @@ Supabase يتكوّن من حوالي 10 حاويات: قاعدة البيانا
 2. الصق محتوى [`supabase/setup.sql`](../supabase/setup.sql) كامل واضغط **Run**.
 3. إذا طلعت رسالة عن `pg_cron`: صورة Supabase بـ Coolify بيها pg_cron. فعّله بـ `create extension pg_cron;` وأعد تشغيل الملف.
 
-### 4) تسجيل الدخول
+### 4) تسجيل الدخول (Google)
 بالنسخة الذاتية الإعدادات تنحط بـ **Environment Variables** للخدمة بـ Coolify، مو من اللوحة:
-- `ENABLE_PHONE_SIGNUP=true` و `ENABLE_PHONE_AUTOCONFIRM=false`.
-- بيانات مزوّد الرسائل، مثلاً لـ Twilio:
-  - `GOTRUE_SMS_PROVIDER=twilio`
-  - `GOTRUE_SMS_TWILIO_ACCOUNT_SID`
-  - `GOTRUE_SMS_TWILIO_AUTH_TOKEN`
-  - `GOTRUE_SMS_TWILIO_MESSAGE_SERVICE_SID`
-- **أرقام تجريبية مجانية للبداية:** `GOTRUE_SMS_TEST_OTP=9647700000000:123456`.
-- `API_EXTERNAL_URL` و `SITE_URL` يكونون بنفس الدومين.
+- `GOTRUE_EXTERNAL_GOOGLE_ENABLED=true`
+- `GOTRUE_EXTERNAL_GOOGLE_CLIENT_ID` و `GOTRUE_EXTERNAL_GOOGLE_SECRET` ← من Google Cloud.
+- `GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI=https://api.ehjezly.com/auth/v1/callback`
+- `ADDITIONAL_REDIRECT_URLS=balmalaab://auth,https://app.ehjezly.com/**`
+- `API_EXTERNAL_URL` بنفس دومين الـ API، و `SITE_URL` رابط الموقع.
 
-بعدها **Redeploy** للخدمة.
+تفاصيل Google Cloud موجودة بـ [`cloudflare-pages.md`](cloudflare-pages.md). بعدها **Redeploy** للخدمة.
 
 ### 5) الربط بالتطبيق
 بمستودع GitHub: **Settings ← Secrets and variables ← Actions**:

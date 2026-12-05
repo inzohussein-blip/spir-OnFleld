@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
 import { clearPendingRef, pendingRef } from '../lib/referral';
 import { normalizePublicId } from '../lib/teams';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { normalizeIraqiPhone } from '../lib/phone';
 import { Button, Chip, ErrorText, Input, Row, Screen, Text } from '../components/ui';
 import { api } from '../lib/api';
 import { POSITION_LABEL } from '../lib/format';
@@ -18,6 +19,11 @@ export default function Onboarding() {
   const [name, setName] = useState(profile?.full_name ?? '');
   const [city, setCity] = useState(profile?.city ?? 'بغداد');
   const [position, setPosition] = useState<Position>(profile?.preferred_position ?? 'any');
+  // رقم الموبايل: بدون تحقق، للتواصل بس (يشوفه الموظفين والإدارة)
+  const [phone, setPhone] = useState('');
+  useEffect(() => {
+    void api.getMyPhone().then((p) => p && setPhone(p));
+  }, []);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // رقم صديق دعاك (من رابط الدعوة ?ref= أو يكتبه بنفسه) — أول تسجيل بس
@@ -25,10 +31,12 @@ export default function Onboarding() {
 
   async function submit() {
     if (name.trim().length < 3) return setError('اكتب اسمك (3 حروف على الأقل)');
+    const cleanPhone = normalizeIraqiPhone(phone);
+    if (!cleanPhone) return setError('اكتب رقم موبايلك صحيح، مثلاً 07701234567');
     setBusy(true);
     setError(null);
     try {
-      await api.saveProfile({ full_name: name.trim(), city, preferred_position: position });
+      await api.saveProfile({ full_name: name.trim(), city, preferred_position: position, phone: cleanPhone });
       if (!editing && friend) {
         // الدعوة ما توقف التسجيل إذا الرقم غلط
         await api.claimReferral(friend).catch(() => {});
@@ -49,6 +57,8 @@ export default function Onboarding() {
       <Text variant="title">أهلاً بك في بالملعب 👋</Text>
       <Text variant="muted">عرّفنا عليك حتى نرتب لك مباريات تناسب مستواك ومنطقتك.</Text>
       <Input label="الاسم" placeholder="الاسم الكامل" value={name} onChangeText={setName} />
+      <Input label="رقم الموبايل" placeholder="07xx xxx xxxx" value={phone} onChangeText={setPhone} keyboardType="phone-pad" maxLength={16} />
+      <Text variant="small" style={{ marginTop: -6 }}>رقمك ما يظهر للاعبين — بس الإدارة والموظفين يشوفوه حتى يتواصلون وياك بخصوص الحجز.</Text>
       <Text variant="small">المحافظة</Text>
       <Row>
         {CITIES.map((c) => (

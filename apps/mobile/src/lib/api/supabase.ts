@@ -1,6 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { Platform } from 'react-native';
+import * as WebBrowser from 'expo-web-browser';
+import * as Linking from 'expo-linking';
 import type { Api, ProfileInput } from './types';
 import { toWesternDigits } from '../format';
 import { normalizePublicId } from '../teams';
@@ -31,7 +33,9 @@ export function createSupabaseApi(url: string, anonKey: string): Api {
       storage: Platform.OS === 'web' ? undefined : AsyncStorage,
       autoRefreshToken: true,
       persistSession: true,
-      detectSessionInUrl: false,
+      // الدخول بـ Google: بالمتصفح الجلسة ترجع بالرابط، وبالهاتف نبدّل الرمز بأنفسنا (PKCE)
+      detectSessionInUrl: Platform.OS === 'web',
+      flowType: 'pkce',
     },
   });
 
@@ -98,6 +102,32 @@ export function createSupabaseApi(url: string, anonKey: string): Api {
     isDemo: false,
     currentUserId: uid,
 
+    async signInWithGoogle() {
+      if (Platform.OS === 'web') {
+        // يرجع لنفس الصفحة (يراعي مسار الاستضافة) وSupabase يقرا الجلسة من الرابط
+        const back = `${window.location.origin}${window.location.pathname.replace(/\/login\/?$/, '/')}`;
+        const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back } });
+        fail(error);
+        return;
+      }
+      const redirectTo = Linking.createURL('auth');
+      const { data, error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo, skipBrowserRedirect: true } });
+      fail(error);
+      if (!data?.url) throw new Error('ما كدرنا نفتح صفحة Google');
+      const res = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
+      if (res.type !== 'success') throw new Error('انلغى تسجيل الدخول');
+      const code = new URL(res.url).searchParams.get('code');
+      if (!code) throw new Error('ما وصل رمز الدخول من Google، جرّب مرة ثانية');
+      const { error: ex } = await sb.auth.exchangeCodeForSession(code);
+      fail(ex);
+    },
+    async getMyPhone() {
+      const me = await uid();
+      if (!me) return null;
+      const { data } = await sb.from('player_contacts').select('phone').eq('player_id', me).maybeSingle();
+      return (data?.phone as string | undefined) ?? null;
+    },
+
     async sendOtp(phone) {
       const { error } = await sb.auth.signInWithOtp({ phone: toE164(phone) });
       fail(error);
@@ -122,8 +152,16 @@ export function createSupabaseApi(url: string, anonKey: string): Api {
     async saveProfile(input: ProfileInput) {
       const id = await uid();
       if (!id) throw new Error('لازم تسجّل دخول');
-      const { error } = await sb.from('profiles').upsert({ id, ...input });
+      const { phone, ...profile } = input;
+      const { error } = await sb.from('profiles').upsert({ id, ...profile });
       fail(error);
+      // الرقم بجدول خاص: يشوفه صاحبه والموظفين والإدارة بس
+      if (phone !== undefined) {
+        const { error: e2 } = phone
+          ? await sb.from('player_contacts').upsert({ player_id: id, phone, updated_at: new Date().toISOString() })
+          : await sb.from('player_contacts').delete().eq('player_id', id);
+        fail(e2);
+      }
     },
 
     async listVenues() {
