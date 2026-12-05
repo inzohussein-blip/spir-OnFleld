@@ -54,7 +54,7 @@ export default function Onboarding() {
 
   return (
     <Screen>
-      <Text variant="title">أهلاً بك في بالملعب 👋</Text>
+      <Text variant="title">أهلاً بك في احجزلي 👋</Text>
       <Text variant="muted">عرّفنا عليك حتى نرتب لك مباريات تناسب مستواك ومنطقتك.</Text>
       <Input label="الاسم" placeholder="الاسم الكامل" value={name} onChangeText={setName} />
       <Input label="رقم الموبايل" placeholder="07xx xxx xxxx" value={phone} onChangeText={setPhone} keyboardType="phone-pad" maxLength={16} />

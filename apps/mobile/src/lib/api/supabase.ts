@@ -393,7 +393,7 @@ export function createSupabaseApi(url: string, anonKey: string): Api {
         if (k === 'support' && me) q = q.eq('thread_owner', me);
         const { data } = await q;
         const m: any = data?.[0];
-        return m ? { sender_name: m.sender?.role === 'admin' ? 'إدارة بالملعب' : m.sender?.full_name ?? '', body: m.body, created_at: m.created_at } : null;
+        return m ? { sender_name: m.sender?.role === 'admin' ? 'إدارة احجزلي' : m.sender?.full_name ?? '', body: m.body, created_at: m.created_at } : null;
       };
       // المحادثة العامة انلغت: بس تبليغات الإدارة والتواصل الخاص ويّا الإدارة
       const [a, sp] = await Promise.all([last('announcements'), last('support')]);
@@ -410,7 +410,7 @@ export function createSupabaseApi(url: string, anonKey: string): Api {
       fail(error);
       return (data ?? []).reverse().map((m: any) => ({
         id: String(m.id), channel: m.channel, sender_id: m.sender_id, body: m.body, created_at: m.created_at,
-        is_admin: m.sender?.role === 'admin', sender_name: m.sender?.role === 'admin' ? 'إدارة بالملعب' : m.sender?.full_name ?? '',
+        is_admin: m.sender?.role === 'admin', sender_name: m.sender?.role === 'admin' ? 'إدارة احجزلي' : m.sender?.full_name ?? '',
       }));
     },
     async sendMessage(channel, body) {
@@ -766,7 +766,7 @@ export function createSupabaseApi(url: string, anonKey: string): Api {
       fail(error);
       return ((data ?? []) as any[]).reverse().map((m) => ({
         id: String(m.id), sender_id: m.sender_id, body: m.body, created_at: m.created_at,
-        sender_name: m.sender?.role === 'admin' ? 'إدارة بالملعب' : m.sender?.full_name ?? '',
+        sender_name: m.sender?.role === 'admin' ? 'إدارة احجزلي' : m.sender?.full_name ?? '',
       }));
     },
     async sendMatchMessage(matchId, body) {

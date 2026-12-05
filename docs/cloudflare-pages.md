@@ -57,7 +57,7 @@
 1. [console.cloud.google.com](https://console.cloud.google.com) ← مشروع جديد (مثلاً `ehjezly`).
 2. **APIs & Services ← OAuth consent screen**:
    - النوع External.
-   - اسم التطبيق «احجزلي بالملعب».
+   - اسم التطبيق «احجزلي».
    - إيميل الدعم.
    - رابط الخصوصية `https://<دومينك>/privacy.html`.
 3. **Credentials ← Create credentials ← OAuth client ID**:
@@ -71,7 +71,7 @@
 2. **Authentication ← URL Configuration**:
    - **Site URL:** رابط موقعك، مثلاً `https://app.ehjezly.com`.
    - **Redirect URLs:** ضيف كل هذني:
-     - `balmalaab://auth` ← لتطبيق الأندرويد.
+     - `ehjezly://auth` ← لتطبيق الأندرويد.
      - `https://app.ehjezly.com/**` ← لنسخة الويب على Cloudflare.
      - `https://*.pages.dev/**` ← لروابط المعاينة.
 3. **Authentication ← Sign In / Providers ← Phone**: اتركه **مطفي**، لأن ما نحتاج رسائل SMS.

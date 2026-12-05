@@ -86,12 +86,12 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
-            echo "$KEYSTORE_B64" | base64 -d > android/app/balmalaab-release.keystore
+            echo "$KEYSTORE_B64" | base64 -d > android/app/ehjezly-release.keystore
             {
-              echo "ORG_GRADLE_PROJECT_BALMALAAB_STORE_FILE=balmalaab-release.keystore"
+              echo "ORG_GRADLE_PROJECT_BALMALAAB_STORE_FILE=ehjezly-release.keystore"
               echo "ORG_GRADLE_PROJECT_BALMALAAB_STORE_PASSWORD=$KEYSTORE_PASSWORD"
               echo "ORG_GRADLE_PROJECT_BALMALAAB_KEY_PASSWORD=$KEYSTORE_PASSWORD"
-              echo "ORG_GRADLE_PROJECT_BALMALAAB_KEY_ALIAS=balmalaab"
+              echo "ORG_GRADLE_PROJECT_BALMALAAB_KEY_ALIAS=ehjezly"
             } >> "$GITHUB_ENV"
             echo "التوقيع: المفتاح الخاص"
           else
@@ -106,12 +106,12 @@ jobs:
       - name: تسمية الملف
         run: |
           mkdir -p out
-          cp android/app/build/outputs/apk/release/app-release.apk "out/balmalaab-${GITHUB_SHA::7}.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "out/ehjezly-${GITHUB_SHA::7}.apk"
 
       - name: رفع الـ APK
         uses: actions/upload-artifact@v7
         with:
-          name: balmalaab-android
+          name: ehjezly-android
           path: apps/mobile/out/*.apk
           retention-days: 30
 
@@ -125,7 +125,7 @@ jobs:
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || steps.ver.outputs.tag }}
           target_commitish: ${{ github.sha }}
-          name: بالملعب ${{ steps.ver.outputs.tag }}
+          name: احجزلي ${{ steps.ver.outputs.tag }}
           files: apps/mobile/out/*.apk
           prerelease: true
           # التطبيق يقرا هذا النص بصفحة «حول ← شنو الجديد»

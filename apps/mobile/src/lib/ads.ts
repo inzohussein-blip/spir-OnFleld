@@ -19,7 +19,7 @@ export const AD_TEMPLATES: Record<AdTemplate, {
     label: 'البطولات',
     hint: 'كأس ذهبي وعداد تنازلي لنهاية التسجيل',
     countdown: true,
-    defaults: { eyebrow: 'التسجيل مفتوح', title: 'دوري بالملعب', body: '8 فرق · ملاعب النخيل · كأس وميداليات', cta: 'سجّل فريقك', link: '/tournaments', badge: null, rating: null },
+    defaults: { eyebrow: 'التسجيل مفتوح', title: 'دوري احجزلي', body: '8 فرق · ملاعب النخيل · كأس وميداليات', cta: 'سجّل فريقك', link: '/tournaments', badge: null, rating: null },
   },
   motm: {
     label: 'رجل المباراة',

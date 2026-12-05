@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 {
-  echo "-- ملف الإعداد الكامل لقاعدة بيانات «احجزلي بالملعب» — مولّد تلقائياً من supabase/migrations"
+  echo "-- ملف الإعداد الكامل لقاعدة بيانات «احجزلي» — مولّد تلقائياً من supabase/migrations"
   echo "-- لا تعدّله يدوياً: عدّل ملفات migrations وشغّل supabase/build-setup.sh"
   for f in migrations/*.sql; do
     echo

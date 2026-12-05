@@ -26,7 +26,7 @@ export default function PostScreen() {
         <Badge label={formatDay(new Date(p.created_at))} tone="gray" />
       </Row>
       <Card><Text style={{ lineHeight: 28 }}>{p.body}</Text></Card>
-      <Button title="مشاركة" icon="share-social" variant="outline" onPress={() => Share.share({ message: `${p.title}\n\n${p.body}\n\n— تطبيق بالملعب` })} />
+      <Button title="مشاركة" icon="share-social" variant="outline" onPress={() => Share.share({ message: `${p.title}\n\n${p.body}\n\n— تطبيق احجزلي` })} />
     </Screen>
   );
 }

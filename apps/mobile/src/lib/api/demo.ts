@@ -314,7 +314,7 @@ function seed(): DB {
 
   const tournaments: StoredTournament[] = [
     {
-      id: 't1', name: 'دوري بالملعب — الموسم الأول', venue_name: 'ملاعب النخيل', players_per_side: 5, team_count: 8,
+      id: 't1', name: 'دوري احجزلي — الموسم الأول', venue_name: 'ملاعب النخيل', players_per_side: 5, team_count: 8,
       team_fee: 25000, player_fee: 2500, prize: 'كأس + 500,000 د.ع', status: 'ongoing', starts_on: at(-10, 20), format: 'مجموعتان ثم نصف النهائي',
       teams: t1Teams, fixtures: t1Fixtures,
       stats: [0, 4, 12, 13, 8, 1, 6, 11, 3].map((i, k) => ({ player_id: `p${i}`, goals: Math.max(0, 7 - k), assists: (k * 3) % 5, yellow: k % 3 === 0 ? 1 : 0, red: k === 6 ? 1 : 0 })),
@@ -349,7 +349,7 @@ function seed(): DB {
   // ---------- المنشورات ----------
   const posts: Post[] = [
     { id: 'po1', category: 'full', title: 'صور وفيديوهات مباراة الملعب الكامل — ملعب الرافدين', body: 'لقطات من مباراة السبت الماضي على ملعب الرافدين: 4 أهداف، وحارس الفريق الأزرق كان نجم المباراة. شوف الصور واحفظ لقطاتك.', venue_name: 'ملعب الرافدين', cover_color: '#1E4FD8', media_count: 24, created_at: at(-1, 22) },
-    { id: 'po2', category: 'full', title: 'ملخص الجولة الثالثة من دوري بالملعب', body: 'النسور تتصدر المجموعة أ بفارق الأهداف، والفرات يحسم صدارة المجموعة ب. الجولة القادمة الأسبوع الجاي.', venue_name: 'ملاعب النخيل', cover_color: '#163CA8', media_count: 12, created_at: at(-3, 21) },
+    { id: 'po2', category: 'full', title: 'ملخص الجولة الثالثة من دوري احجزلي', body: 'النسور تتصدر المجموعة أ بفارق الأهداف، والفرات يحسم صدارة المجموعة ب. الجولة القادمة الأسبوع الجاي.', venue_name: 'ملاعب النخيل', cover_color: '#163CA8', media_count: 12, created_at: at(-3, 21) },
     { id: 'po3', category: 'full', title: 'صور مباراة الجمعة — ملاعب النخيل', body: 'مباراة قوية انتهت 3-3. شكراً لكل اللاعبين على الروح الرياضية.', venue_name: 'ملاعب النخيل', cover_color: '#0F2E7A', media_count: 18, created_at: at(-6, 20) },
     { id: 'po4', category: 'small', title: 'أسرع هدف هذا الشهر بالخماسي ⚡', body: 'هدف بعد 9 ثواني من صافرة البداية في الصالة الذهبية — مقطع الفيديو بالمنشور.', venue_name: 'الصالة الذهبية', cover_color: '#E65100', media_count: 1, created_at: at(-2, 23) },
   ];
@@ -357,13 +357,13 @@ function seed(): DB {
   // ---------- المحادثات ----------
   const msg = (id: string, channel: ChannelKind, sender: string, body: string, ago: number, isAdmin = false): ChatMessage => {
     const p = profiles.find((x) => x.id === sender);
-    return { id, channel, sender_id: sender, sender_name: isAdmin ? 'إدارة بالملعب' : p?.full_name ?? 'لاعب', is_admin: isAdmin, body, created_at: new Date(Date.now() - ago * 60000).toISOString() };
+    return { id, channel, sender_id: sender, sender_name: isAdmin ? 'إدارة احجزلي' : p?.full_name ?? 'لاعب', is_admin: isAdmin, body, created_at: new Date(Date.now() - ago * 60000).toISOString() };
   };
   const messages: ChatMessage[] = [
     msg('c1', 'general', 'p0', 'شباب منو جاي خماسي الخميس؟ باقي 3 لاعبين', 180),
     msg('c2', 'general', 'p4', 'آني جاي إن شاء الله 💪', 170),
     msg('c3', 'general', 'p12', 'شنو أخبار البطولة؟ متى القرعة؟', 40),
-    msg('c4', 'announcements', 'admin', 'شباب هذه هي مبارياتكم: تابعوا جدول دوري بالملعب من قسم البطولات، والقرعة الجاية يوم السبت.', 60 * 20, true),
+    msg('c4', 'announcements', 'admin', 'شباب هذه هي مبارياتكم: تابعوا جدول دوري احجزلي من قسم البطولات، والقرعة الجاية يوم السبت.', 60 * 20, true),
     msg('c5', 'announcements', 'admin', 'تم فتح التسجيل لبطولة الملعب الكامل — عدد الفرق محدود.', 60 * 2, true),
     msg('c6', 'support', 'admin', 'أهلاً بك! هنا تكدر تتواصل مع الإدارة مباشرة لأي استفسار أو مشكلة.', 60 * 24 * 2, true),
   ];
@@ -378,7 +378,7 @@ function seed(): DB {
   };
 
   const notifications: AppNotification[] = [
-    { id: 'n1', kind: 'general', title: 'هلا بيك ببالملعب 👋', body: 'اختار يوم من الشريط وانضم لمباراة بضغطة وحدة.', match_id: null, read: false, created_at: new Date().toISOString() },
+    { id: 'n1', kind: 'general', title: 'هلا بيك باحجزلي 👋', body: 'اختار يوم من الشريط وانضم لمباراة بضغطة وحدة.', match_id: null, read: false, created_at: new Date().toISOString() },
   ];
   // فريق تجريبي: قائده مصطفى كريم، ودزّ لك طلب انضمام
   const teams: StoredTeam[] = [

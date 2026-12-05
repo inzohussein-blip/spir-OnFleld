@@ -51,7 +51,7 @@ export default function Chats() {
       ))}
       <Row style={{ justifyContent: 'center', marginTop: 8 }}>
         <Ionicons name="lock-closed" size={12} color={c.muted} />
-        <Text variant="small" style={{ color: c.muted }}>محادثات بالملعب محمية ومخصصة للاعبين فقط</Text>
+        <Text variant="small" style={{ color: c.muted }}>محادثات احجزلي محمية ومخصصة للاعبين فقط</Text>
       </Row>
     </Screen>
   );

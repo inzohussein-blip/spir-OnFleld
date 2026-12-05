@@ -14,13 +14,13 @@ const body = LEGAL_PARTS.map(
 writeFileSync(
   new URL('privacy.html', dist),
   `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>احجزلي بالملعب — EHJEZLY | الشروط والأحكام وسياسة الخصوصية</title>
+<title>احجزلي — EHJEZLY | الشروط والأحكام وسياسة الخصوصية</title>
 <style>body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0B1222;color:#EEF1F6;line-height:1.8}
 header{background:#121D33;border-bottom:4px solid #FFCC03;padding:24px 16px;text-align:center}header h1{margin:0;font-size:26px}header h1 span{color:#FFCC03}header p{margin:4px 0 0;color:#FFCC03;letter-spacing:3px;font-weight:700}
 main{max-width:760px;margin:0 auto;padding:16px}h2{color:#FFCC03;font-size:20px;margin:28px 0 10px}h3{margin:0 0 6px;font-size:16px}
 .card{background:#111A2C;border:1px solid #24304A;border-radius:14px;padding:14px 16px;margin-bottom:10px}.card p{margin:0 0 4px}
 footer{text-align:center;color:#A3ABBE;font-size:13px;padding:24px}</style></head>
-<body><header><h1><span>احجزلي</span> بالملعب</h1><p>EHJEZLY</p></header><main>${body}</main>
+<body><header><h1><span>احجزلي</span></h1><p>EHJEZLY</p></header><main>${body}</main>
 <footer>آخر تحديث: ${new Date().toISOString().slice(0, 10)}</footer></body></html>`,
 );
 console.log('legal: privacy.html added');

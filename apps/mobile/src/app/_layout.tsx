@@ -26,7 +26,7 @@ if (Platform.OS !== 'web' && !I18nManager.isRTL) {
 if (Platform.OS === 'web' && typeof document !== 'undefined') {
   document.documentElement.dir = 'rtl';
   document.documentElement.lang = 'ar';
-  document.title = 'بالملعب';
+  document.title = 'احجزلي';
 }
 
 installCrashReporter();

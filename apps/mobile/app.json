@@ -1,18 +1,18 @@
 {
   "expo": {
-    "name": "بالملعب",
-    "slug": "balmalaab",
-    "scheme": "balmalaab",
+    "name": "احجزلي",
+    "slug": "ehjezly",
+    "scheme": "ehjezly",
     "version": "0.9.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.balmalaab.app"
+      "bundleIdentifier": "com.ehjezly.app"
     },
     "android": {
-      "package": "com.balmalaab.app",
+      "package": "com.ehjezly.app",
       "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#1A23C9",
@@ -25,8 +25,8 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "output": "single",
-      "name": "بالملعب",
-      "shortName": "بالملعب",
+      "name": "احجزلي",
+      "shortName": "احجزلي",
       "lang": "ar",
       "dir": "rtl",
       "themeColor": "#1A23C9",

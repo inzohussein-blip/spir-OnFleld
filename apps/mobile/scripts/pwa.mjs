@@ -6,8 +6,8 @@ const base = (process.env.EXPO_BASE_URL || '').replace(/\/$/, '');
 const dist = new URL('../dist/', import.meta.url);
 
 const manifest = {
-  name: 'بالملعب',
-  short_name: 'بالملعب',
+  name: 'احجزلي',
+  short_name: 'احجزلي',
   description: 'احجز ساحتك، كمّل فريقك، والعب',
   lang: 'ar',
   dir: 'rtl',
@@ -30,7 +30,7 @@ const tags = [
   '<meta name="apple-mobile-web-app-capable" content="yes">',
   '<meta name="mobile-web-app-capable" content="yes">',
   '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">',
-  '<meta name="apple-mobile-web-app-title" content="بالملعب">',
+  '<meta name="apple-mobile-web-app-title" content="احجزلي">',
   // حقول الإدخال: بدون إطار التركيز الأسود الافتراضي للمتصفح (التصميم يوضح الحقل النشط)
   '<style>input:focus,textarea:focus{outline:none}</style>',
 ].join('\n');

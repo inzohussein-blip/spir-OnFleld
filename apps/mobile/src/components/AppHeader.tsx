@@ -4,13 +4,13 @@ import { Pressable, View } from 'react-native';
 import { fonts, headerText, themed, useColors } from '../theme';
 import { Text } from './ui';
 
-/** شعار «بالملعب» النصي في منتصف الرأس */
+/** شعار «احجزلي» النصي في منتصف الرأس */
 export function BrandTitle() {
   const c = useColors();
   const st = useStyles();
   return (
     <View style={st.brand}>
-      <Text style={[st.brandText, { color: headerText(c) }]}>بالملعب</Text>
+      <Text style={[st.brandText, { color: headerText(c) }]}>احجزلي</Text>
       <View style={st.underline}>
         <View style={[st.seg, { backgroundColor: c.primary }]} />
         <View style={[st.seg, { backgroundColor: c.accent }]} />

@@ -3,7 +3,7 @@
  */
 export const LEGAL_PARTS: { title: string; sections: [string, string][] }[] = [
   {
-    title: 'عن بالملعب',
+    title: 'عن احجزلي',
     sections: [['', 'منصة عراقية كروية تقدم تجربة احترافية متكاملة لتنظيم مباريات كرة قدم وفق مجتمع كروي متكامل.']],
   },
   {

@@ -54,11 +54,8 @@ export default function Login() {
       <SafeAreaView style={{ flex: 1 }} edges={['top']}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <View style={styles.hero}>
-          <Image source={mark} style={styles.logo} accessibilityLabel="شعار احجزلي بالملعب — EHJEZLY" />
-          <Text style={styles.brand}>
-            <Text style={[styles.brand, { color: YELLOW }]}>احجزلي</Text>
-            {'\u2002'}بالملعب
-          </Text>
+          <Image source={mark} style={styles.logo} accessibilityLabel="شعار احجزلي — EHJEZLY" />
+          <Text style={styles.brand}>احجزلي</Text>
           <Text style={styles.english}>EHJEZLY</Text>
           <View style={styles.slogan} accessibilityLabel="المَلعب عَلينا واللِعب عَليك">
             {SLOGAN.map(([w, gold]) => (
@@ -104,7 +101,7 @@ const useStyles = themed((colors) => ({
   stripeWide: { position: 'absolute', top: -60, ...fromLeft(-40), width: 70, height: 260, backgroundColor: YELLOW, transform: [{ skewX: '-14deg' }] },
   stripeThin: { position: 'absolute', top: -60, ...fromLeft(46), width: 12, height: 220, backgroundColor: YELLOW, transform: [{ skewX: '-14deg' }] },
   logo: { width: 190, height: 190, marginBottom: -30 },
-  brand: { fontFamily: fonts.display, fontSize: 40, color: '#fff', lineHeight: 58, ...shadow },
+  brand: { fontFamily: fonts.display, fontSize: 48, color: YELLOW, lineHeight: 66, ...shadow },
   english: { fontFamily: fonts.display, fontSize: 30, lineHeight: 40, letterSpacing: 2, color: YELLOW, writingDirection: 'ltr', ...shadow },
   slogan: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 8, marginTop: 6 },
   sloganWord: { fontFamily: fonts.display, fontSize: 23, lineHeight: 38, color: '#fff', ...shadow, textShadowOffset: { width: 0, height: 2 } },

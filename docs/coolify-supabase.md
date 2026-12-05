@@ -1,4 +1,4 @@
-# تشغيل قاعدة بيانات «احجزلي بالملعب» على VPS عن طريق Coolify
+# تشغيل قاعدة بيانات «احجزلي» على VPS عن طريق Coolify
 
 الفكرة: نشغّل **Supabase نفسه** على سيرفرك عن طريق Coolify.
 بهالطريقة كود التطبيق ما يتغير أبداً: نبدّل بس الرابط والمفتاح.
@@ -43,7 +43,7 @@ Supabase يتكوّن من حوالي 10 حاويات: قاعدة البيانا
 - `GOTRUE_EXTERNAL_GOOGLE_ENABLED=true`
 - `GOTRUE_EXTERNAL_GOOGLE_CLIENT_ID` و `GOTRUE_EXTERNAL_GOOGLE_SECRET` ← من Google Cloud.
 - `GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI=https://api.ehjezly.com/auth/v1/callback`
-- `ADDITIONAL_REDIRECT_URLS=balmalaab://auth,https://app.ehjezly.com/**`
+- `ADDITIONAL_REDIRECT_URLS=ehjezly://auth,https://app.ehjezly.com/**`
 - `API_EXTERNAL_URL` بنفس دومين الـ API، و `SITE_URL` رابط الموقع.
 
 تفاصيل Google Cloud موجودة بـ [`cloudflare-pages.md`](cloudflare-pages.md). بعدها **Redeploy** للخدمة.

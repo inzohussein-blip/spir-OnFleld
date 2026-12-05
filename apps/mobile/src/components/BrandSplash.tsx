@@ -68,7 +68,7 @@ export function BrandSplash({
   const barWidth = progress.interpolate({ inputRange: [0, 1], outputRange: ['6%', '100%'] });
 
   return (
-    <Animated.View style={{ flex: 1, backgroundColor: ROYAL, opacity: fade, overflow: 'hidden' }} accessibilityLabel="احجزلي بالملعب — جاري التحميل">
+    <Animated.View style={{ flex: 1, backgroundColor: ROYAL, opacity: fade, overflow: 'hidden' }} accessibilityLabel="احجزلي — جاري التحميل">
       {/* صورة الملعب بالكشافات، تقترب ببطء */}
       <Animated.View
         pointerEvents="none"
@@ -86,10 +86,9 @@ export function BrandSplash({
           <Image source={mark} style={{ width: MARK * 1.35, height: MARK * 1.35 }} accessibilityIgnoresInvertColors />
         </Animated.View>
         <Animated.View style={{ position: 'absolute', top: '50%', marginTop: MARK / 2 - 30, alignItems: 'center', gap: 2, opacity: textOpacity, transform: [{ translateY: textY }] }}>
-          {/* «احجزلي بالملعب» — بشاشة التحميل بس؛ «احجزلي» بالأصفر */}
-          <Text style={{ color: '#FFFFFF', fontSize: 40, lineHeight: 58, fontFamily: fontsReady ? 'ReadexPro_700Bold' : undefined, fontWeight: fontsReady ? undefined : '800', textShadowColor: NAVY, textShadowOffset: { width: 0, height: 3 }, textShadowRadius: 0 }}>
-            <Text style={{ color: YELLOW }}>احجزلي</Text>
-            {'\u2002'}بالملعب
+          {/* «احجزلي» بالأصفر */}
+          <Text style={{ color: YELLOW, fontSize: 48, lineHeight: 66, fontFamily: fontsReady ? 'ReadexPro_700Bold' : undefined, fontWeight: fontsReady ? undefined : '800', textShadowColor: NAVY, textShadowOffset: { width: 0, height: 3 }, textShadowRadius: 0 }}>
+            احجزلي
           </Text>
           {/* الاسم بالإنكليزي */}
           <Text style={{ color: YELLOW, fontSize: 30, lineHeight: 40, letterSpacing: 2, textShadowColor: NAVY, textShadowOffset: { width: 0, height: 3 }, textShadowRadius: 0, fontFamily: fontsReady ? 'ReadexPro_700Bold' : undefined, fontWeight: fontsReady ? undefined : '800', writingDirection: 'ltr' }}>EHJEZLY</Text>

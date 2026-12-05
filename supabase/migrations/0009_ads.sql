@@ -40,7 +40,7 @@ grant insert, update, delete on ads to authenticated;
 insert into ads (template, eyebrow, title, body, cta, link, badge, countdown_to, rating, sort)
 select * from (values
   ('services', 'خدمات المباراة', 'حكم، كرات وتصوير', 'اطلبها ويّا حجزك، ويّا المياه والإسعافات', 'اطلبها هسه', '/chats', null, null::timestamptz, null::numeric, 0),
-  ('league', 'التسجيل مفتوح', 'دوري بالملعب', '8 فرق · ملاعب النخيل · كأس وميداليات', 'سجّل فريقك', '/tournaments', null, now() + interval '5 days', null, 1),
+  ('league', 'التسجيل مفتوح', 'دوري احجزلي', '8 فرق · ملاعب النخيل · كأس وميداليات', 'سجّل فريقك', '/tournaments', null, now() + interval '5 days', null, 1),
   ('motm', 'رجل المباراة', 'العب زين.. واكسب', 'أفضل لاعب ياخذ 10,000 د.ع بمحفظته', 'شوف الشروط', '/wallet', '88', null, null, 2),
   ('offpeak', 'عرض العصرية', 'خصم 25% قبل الساعة 5', 'مباريات الصبح والعصر بسعر أقل', 'شوف المباريات', '/venues', '25%', null, null, 3),
   ('invite', 'ادعُ أصدقاءك', '3 أصدقاء = مباراة ببلاش', 'لما يلعبون أول مباراة، حصتك علينا', 'ادعُ هسه', '/invite', null, null, null, 4),
