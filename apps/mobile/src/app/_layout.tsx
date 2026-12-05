@@ -193,8 +193,15 @@ function Gate() {
 const SPLASH_MS = 2300;
 
 export default function RootLayout() {
-  const [loaded] = useFonts({ ReadexPro_400Regular, ReadexPro_600SemiBold, ReadexPro_700Bold });
+  const [fontsLoaded, fontError] = useFonts({ ReadexPro_400Regular, ReadexPro_600SemiBold, ReadexPro_700Bold });
   const [minDone, setMinDone] = useState(false);
+  // إذا الخط ما تحمّل (شبكة ضعيفة أو ملف ناقص) ما نعلّق على شاشة الترحيب: بعد 8 ثواني نكمّل بخط النظام
+  const [fontTimeout, setFontTimeout] = useState(false);
+  const loaded = fontsLoaded || !!fontError || fontTimeout;
+  useEffect(() => {
+    const t = setTimeout(() => setFontTimeout(true), 8000);
+    return () => clearTimeout(t);
+  }, []);
   // الشاشة تبقى فوق التطبيق لحد ما يخلص تلاشيها
   const [splashGone, setSplashGone] = useState(false);
   const hideSplash = useCallback(() => setSplashGone(true), []);

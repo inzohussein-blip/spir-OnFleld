@@ -1,6 +1,6 @@
 // بعد `expo export --platform web`: يضيف ملف manifest وأيقونات الآيفون
 // حتى يمكن «إضافة التطبيق إلى الشاشة الرئيسية» من Safari كتطبيق مستقل.
-import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 
 const base = (process.env.EXPO_BASE_URL || '').replace(/\/$/, '');
 const dist = new URL('../dist/', import.meta.url);
@@ -48,3 +48,21 @@ if (!process.env.CF_PAGES && !process.env.WORKERS_CI) copyFileSync(indexUrl, new
 const app = JSON.parse(readFileSync(new URL('../app.json', import.meta.url), 'utf8')).expo;
 writeFileSync(new URL('version.json', dist), JSON.stringify({ version: app.version, build: process.env.EXPO_PUBLIC_BUILD_ID || null }));
 console.log('PWA: manifest + iOS meta + version.json added', base || '/');
+
+// Cloudflare Pages ما يرفع أي مجلد اسمه node_modules، وExpo يحط الخطوط والأيقونات بـ assets/node_modules.
+// فنسمّيه assets/vendor ونصلّح الروابط بملفات الـ JS والصفحات.
+const nm = new URL('assets/node_modules/', dist);
+if (existsSync(nm)) {
+  renameSync(nm, new URL('assets/vendor/', dist));
+  const walk = (dir) => {
+    for (const name of readdirSync(dir)) {
+      const f = new URL(name, dir);
+      if (statSync(f).isDirectory()) walk(new URL(`${name}/`, dir));
+      else if (/\.(js|html|json|css)$/.test(name)) {
+        const text = readFileSync(f, 'utf8');
+        if (text.includes('/assets/node_modules/')) writeFileSync(f, text.replaceAll('/assets/node_modules/', '/assets/vendor/'));
+      }
+    }
+  };
+  walk(dist);
+}
